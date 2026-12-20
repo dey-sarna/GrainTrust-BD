@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — Grain map</title><link rel="stylesheet" href="app.css">
+<style>
+.seg{display:flex;height:32px;border-radius:16px;background:#E9EEEA;padding:3px;font-size:12.5px;font-weight:620;color:var(--mut);margin-right:12px}
+.seg span{padding:0 12px;border-radius:13px;display:flex;align-items:center;height:26px}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.leg{position:absolute;top:98px;left:20px;right:20px;height:50px;display:grid;grid-template-columns:78px 98px 100px 74px}
+.leg div{padding-left:6px}
+.leg b{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:680;letter-spacing:-.02em;line-height:22px}
+.leg span{display:block;font-size:11.5px;color:var(--mut);line-height:15px;margin-top:2px;white-space:nowrap}
+.tray{position:absolute;left:30px;top:152px;width:330px;height:440px;border-radius:22px;box-shadow:var(--sh-2)}
+.z{position:absolute;inset:-6px -4.5px}
+.z img{position:absolute;inset:0;width:100%;height:100%;filter:var(--tray-filter)}
+.z svg{position:absolute;inset:0;width:100%;height:100%}
+.z svg ellipse{cursor:pointer}
+.bkp{position:absolute;left:10px;bottom:10px;height:22px;padding:0 9px;border-radius:11px;background:rgba(16,20,18,.8);color:#fff;font-size:11px;font-weight:560;line-height:22px;pointer-events:none;white-space:nowrap}
+.dot.b{background:#fff;box-shadow:inset 0 0 0 1.5px #9aa3a0}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:244px;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -1px 0 rgba(201,211,204,.6),0 -14px 40px -12px rgba(23,45,32,.28);padding:0 20px}
+.sheet .hdl{width:36px;height:4px;border-radius:2px;background:#D5DBD7;margin:8px auto 10px}
+.sh1{display:flex;align-items:center;gap:9px}
+.sh1 h3{font-size:17px;font-weight:670;letter-spacing:-.015em;flex:1;line-height:22px}
+.sh1 .id{font-size:12.5px;color:var(--mut);font-weight:560}
+.sh2{display:flex;gap:14px;margin-top:10px}
+.th{width:86px;flex:none}
+.th .bx{position:relative;width:86px;height:86px;border-radius:16px;overflow:hidden;background:#111 no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.th span{display:block;text-align:center;font-size:11px;color:var(--mut);margin-top:5px;font-weight:540}
+.cam .cold{position:absolute;inset:0;background:rgba(24,36,150,.42)}
+.cam .hot{position:absolute;left:50%;top:50%;border-radius:50%;filter:blur(1.6px);opacity:.9}
+.cam .wh{position:absolute;inset:0;display:none;place-items:center;color:#fff;background:repeating-linear-gradient(135deg,rgba(20,24,22,.86) 0 7px,rgba(44,50,47,.86) 7px 14px)}
+.cam .wh svg.i{width:22px;height:22px}
+.ver.off{background:#EEF1EF;color:var(--mut)}.ver.off span{color:var(--mut)}.ver.off b{color:var(--ink)}
+.kv{flex:1;min-width:0;padding-top:1px}
+.kv div{display:flex;justify-content:space-between;align-items:baseline;height:28.6px;border-bottom:1px solid var(--rule-2);font-size:12.5px;color:var(--mut)}
+.kv div:last-child{border:0}
+.kv b{font-size:13.5px;color:var(--ink);font-weight:640}
+.ver{display:flex;align-items:center;gap:8px;margin-top:8px;height:36px;border-radius:12px;background:var(--g-50);color:var(--g-700);padding:0 12px;font-size:12.5px}
+.ver svg.i{width:17px;height:17px;stroke-width:2}
+.ver b{font-weight:660}
+.ver span{color:#3E6B50}
+</style></head><body>
+<div class="screen">
+  <div class="sb" data-t="10:40" data-off></div>
+  <div class="bar"><span class="ib" data-go="04_result.html" data-back="04_result" data-hs="Back"><i data-i="back"></i></span>
+    <div class="t"><b>Grain map</b><span class="num">GT-0427 · laptop linked</span></div>
+    <div class="seg num"><span class="on" data-hs="Tray 1, current" data-stay>Tray 1</span><span data-hs="Tray 2" data-toast="show the grain map of tray 2.">Tray 2</span></div></div>
+  <div class="leg num">
+    <div><b><i class="dot c"></i><span id="nc" style="all:unset">403</span></b><span>Claimed</span></div>
+    <div><b><i class="dot o"></i><span id="no" style="all:unset">44</span></b><span>Other trained</span></div>
+    <div><b><i class="dot f"></i><span id="nf" style="all:unset">14</span></b><span>Foreign matter</span></div>
+    <div><b><i class="dot u"></i><span id="nu" style="all:unset">19</span></b><span>Unfamiliar</span></div>
+  </div>
+  <div class="tray" data-hs="Grain map: tap a grain to see its card" data-grains><div class="z"><img src="../renders/tray.png" alt=""><svg id="ov"></svg></div><div class="bkp" id="bk"></div></div>
+  <div class="sheet num">
+    <div class="hdl"></div>
+    <div class="sh1"><i class="dot o" id="sdot"></i><h3 id="scls">Other trained variety</h3><span class="id" id="sid">Grain 404 of 480</span></div>
+    <div class="sh2">
+      <div class="th"><div class="bx" id="crop"></div><span>Photo</span></div>
+      <div class="th cam"><div class="bx" id="cam"><div class="cold"></div><div class="hot" id="hot"></div><div class="wh" id="wh"><i data-i="eyeoff"></i></div></div><span id="camlab">Grad-CAM</span></div>
+      <div class="kv">
+        <div><span id="k1">Looks like</span><b id="v1">BRRI dhan28</b></div>
+        <div><span>Class score</span><b id="v2">0.94</b></div>
+        <div><span>Max-logit</span><b id="v3">0.88</b></div>
+        <div><span>Size</span><b id="v4">5.9 × 2.2 mm</b></div>
+      </div>
+    </div>
+    <div class="ver" id="ver"><i data-i="shield"></i><span id="vtxt"><b>Lab-laptop heat map</b> · passed its 3 checks</span></div>
+  </div>
+</div>
+<script src="grains.js"></script><script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id), ov=$('ov');
+GTUI.grainSVG(ov,{mode:'class'});
+['c','o','f','u'].forEach(k=>$('n'+k).textContent=GT.counts[k]);
+const NAME={c:'Claimed variety',o:'Other trained variety',f:'Foreign matter',u:'Unfamiliar grain',b:'Broken kernel'};$('bk').textContent=GT.counts.b+' broken · set aside, not scored';
+const rnd=(id,k)=>((id*2654435761+k*40503)%1000)/1000;
+function select(id){
+  const g=GT.grains.find(x=>x[0]===id);if(!g)return;const [_,x,y,a,L,W,p,cls,Lmm,Wmm]=g;
+  // selection ring on the map
+  ov.querySelectorAll('.sel').forEach(e=>e.remove());
+  ov.insertAdjacentHTML('beforeend','<g class="sel" pointer-events="none"><circle cx="'+x+'" cy="'+y+'" r="'+(L/2+26)+'" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="4.5" vector-effect="non-scaling-stroke"/><circle cx="'+x+'" cy="'+y+'" r="'+(L/2+26)+'" fill="none" stroke="#fff" stroke-width="2.2" vector-effect="non-scaling-stroke"/></g>');
+  // crops: 124 image px shown in an 86 px box
+  const s=86/124,bg='url(../renders/tray.png)',bs=(GT.W*s)+'px '+(GT.H*s)+'px',bp=(-(x*s-43))+'px '+(-(y*s-43))+'px';
+  ['crop','cam'].forEach(k=>{const e=$(k);e.style.backgroundImage=bg;e.style.backgroundSize=bs;e.style.backgroundPosition=bp;});
+  // Grad-CAM style heat: hot spot towards one tip of the grain, rotated with it
+  const hw=L*s*1.25,hh=Math.max(W*s*2.6,22),off=(rnd(id,1)-.5)*40;
+  const h=$('hot');h.style.width=hw+'px';h.style.height=hh+'px';h.style.margin=(-hh/2)+'px 0 0 '+(-hw/2)+'px';h.style.transform='rotate('+a+'deg)';
+  h.style.background='radial-gradient(ellipse 52% 60% at '+(50+off)+'% 50%,rgba(226,30,22,.95) 0,rgba(246,120,20,.92) 22%,rgba(250,214,40,.86) 42%,rgba(120,220,90,.7) 60%,rgba(40,190,220,.5) 78%,rgba(40,120,230,0) 100%)';
+  $('sdot').className='dot '+p;$('scls').textContent=NAME[p];$('sid').textContent='Grain '+id+' of '+GT.grains.length;
+  const conf=(0.88+rnd(id,2)*0.11).toFixed(2),fam=(0.80+rnd(id,3)*0.17).toFixed(2);
+  $('k1').textContent=p==='b'?'Status':p==='f'?'Detected as':p==='u'?'Looks like':'Looks like';
+  $('v1').textContent=p==='b'?'Set aside':p==='c'?'BRRI dhan50':p==='o'?'BRRI dhan28':p==='f'?'Not rice':'None';
+  $('v2').textContent=p==='u'||p==='b'?'—':id===GT.sel?'0.94':conf;
+  $('v3').textContent=p==='b'?'—':p==='u'?'pct '+(1+Math.floor(rnd(id,3)*4))+' · below':'pct '+(8+Math.floor(rnd(id,3)*88))+' · above';
+  const w=p==='u'||p==='f'||p==='b';$('wh').style.display=w?'grid':'none';$('camlab').textContent=w?'Withheld':'Grad-CAM';
+  $('ver').className='ver'+(w?' off':'');$('vtxt').innerHTML=p==='b'?'<b>Not scored</b> · broken kernels are set aside':w?'<b>Heat map withheld</b> · no trained variety to explain':'<b>Lab-laptop heat map</b> · passed its 3 checks';
+  $('v4').textContent=Lmm.toFixed(1)+' × '+Wmm.toFixed(1)+' mm';
+}
+select(GT.sel);if(location.hash==='#bare'){['scls','sid','k1','v1','v2','v3','v4','camlab','vtxt','sdot','ver'].forEach(k=>$(k).style.visibility='hidden');ov.querySelectorAll('.sel').forEach(e=>e.remove());$('crop').style.backgroundImage='none';$('cam').innerHTML='';}
+ov.addEventListener('click',e=>{const id=e.target.getAttribute&&e.target.getAttribute('data-id');if(id!==null&&id!==undefined)select(+id);});
+</script></body></html>

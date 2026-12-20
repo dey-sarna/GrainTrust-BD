@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — Evidence log</title><link rel="stylesheet" href="app.css">
+<style>
+.body{position:absolute;top:98px;left:16px;right:16px}
+.vf{padding:14px 16px 13px;border-radius:22px;background:linear-gradient(160deg,#1C7A44 0%,#125830 100%);color:#fff;border:0;box-shadow:0 14px 30px -14px rgba(18,88,48,.7)}
+.vf .a{display:flex;align-items:center;gap:12px}
+.vf .sh{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.vf .sh svg.i{width:24px;height:24px;stroke-width:2}
+.vf h2{font-size:19px;font-weight:690;letter-spacing:-.02em;line-height:24px}
+.vf p{font-size:12.5px;color:rgba(255,255,255,.78);line-height:16px;margin-top:1px}
+.vf .b{display:flex;margin-top:12px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+.vf .b div{flex:1}.vf .b div+div{border-left:1px solid rgba(255,255,255,.16);padding-left:14px}
+.vf .b span{display:block;font-size:10.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.vf .b b{display:block;font-size:13px;font-weight:620;margin-top:3px;white-space:nowrap}
+.vf .b b svg.i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:3px;color:#F3CF6B;stroke-width:2.4}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 6px 6px}
+.lh span:last-child{font-size:11.5px;color:var(--mut-2)}
+.chain{position:relative;padding:4px 14px 2px 14px;border-radius:22px}
+.chain:before{content:"";position:absolute;left:29px;top:26px;bottom:30px;width:2px;background:repeating-linear-gradient(180deg,var(--g-100) 0 6px,transparent 6px 9px)}
+.rec{position:relative;display:flex;gap:11px;padding:8px 0 8px}
+.rec+.rec{border-top:1px solid var(--rule-2)}
+.nd{position:relative;z-index:1;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:none;box-shadow:0 0 0 3px #fff}
+.nd svg.i{width:16px;height:16px;stroke-width:2.1}
+.nd.g{background:var(--g-50);color:var(--g)}.nd.flag{background:var(--flag-50);color:var(--flag)}.nd.gold{background:var(--gold-50);color:var(--gold-700)}
+.rb{flex:1;min-width:0}
+.r1{display:flex;align-items:baseline;gap:7px}
+.r1 b{font-size:13.5px;font-weight:660;letter-spacing:-.01em}
+.r1 .no{font-size:12px;color:var(--mut);font-weight:560}
+.r1 .tm{margin-left:auto;font-size:11.5px;color:var(--mut-2)}
+.r2{font-size:12.5px;color:var(--mut);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r3{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-top:3px;color:var(--ink)}
+.r3 span{background:#F1F4F2;border-radius:6px;padding:1px 6px}
+.r3 em{font-style:normal;color:var(--g);display:flex;align-items:center;gap:3px}
+.r3 em svg.i{width:11px;height:11px;stroke-width:3}
+.skip{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mut-2);padding:5px 0 5px 43px;border-top:1px solid var(--rule-2);position:relative;z-index:1;background:#fff}
+.skip span{flex:1;height:1px;background:var(--rule-2)}.skip span:first-child{display:none}
+.nb{position:absolute;left:16px;right:16px;bottom:92px;justify-content:center;white-space:nowrap}
+.acts{position:absolute;left:16px;right:16px;bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .btn{height:52px;font-size:15px;gap:8px}
+</style></head><body>
+<div class="screen">
+  <div class="sb" data-t="10:41" data-off></div>
+  <div class="bar"><span class="ib" data-go="04_result.html" data-back="04_result" data-hs="Back"><i data-i="back"></i></span>
+    <div class="t"><b>Evidence log</b><span class="num">Tamper-evident record of every step</span></div>
+    <span class="ib" data-go="08_model.html" data-hs="Model and device"><i data-i="cpu"></i></span></div>
+  <div class="body">
+    <div class="card vf num">
+      <div class="a"><span class="sh"><i data-i="shield"></i></span><div><h2>Chain intact</h2><p>1,284 of 1,284 records link to the one before</p></div></div>
+      <div class="b"><div><span>Chain head</span><b class="mono">45ffbe44…72eb</b></div>
+        <div><span>Last countersigned</span><b><i data-i="pen"></i>#1203 · signed plan</b></div></div>
+    </div>
+    <div class="lh"><span class="ov">Latest records</span><span>SHA-256 · newest first</span></div>
+    <div class="card chain">
+<div class="rec " data-hs="Record #1284" data-go="04_result.html"><span class="nd flag"><i data-i="flag"></i></span>
+      <div class="rb"><div class="r1"><b>Prediction</b><span class="no num">#1284</span><span class="tm num">10:39:41</span></div>
+      <div class="r2 num">GT-0427 · Flag · bounds 8.6–18.9%</div>
+      <div class="r3 mono"><span>45ffbe44…72eb</span><em>prev 385caf… <i data-i="check"></i></em></div></div></div>
+<div class="rec " data-hs="Record #1283" data-toast="open the photo of tray 2."><span class="nd g"><i data-i="camera"></i></span>
+      <div class="rb"><div class="r1"><b>Capture</b><span class="no num">#1283</span><span class="tm num">10:39:02</span></div>
+      <div class="r2 num">GT-0427 · tray 2 · 512 objects · P1</div>
+      <div class="r3 mono"><span>385caf5d…3985</span><em>prev 5ccbdd… <i data-i="check"></i></em></div></div></div>
+<div class="rec " data-hs="Record #1282" data-toast="open the photo of tray 1."><span class="nd g"><i data-i="camera"></i></span>
+      <div class="rb"><div class="r1"><b>Capture</b><span class="no num">#1282</span><span class="tm num">10:38:17</span></div>
+      <div class="r2 num">GT-0427 · tray 1 · 480 objects · P1</div>
+      <div class="r3 mono"><span>5ccbdd3c…fd75</span><em>prev 11490d… <i data-i="check"></i></em></div></div></div>
+<div class="rec " data-hs="Record #1281" data-toast="open GT-0426: within limit, bounds 1.9–5.6%."><span class="nd g"><i data-i="check"></i></span>
+      <div class="rb"><div class="r1"><b>Prediction</b><span class="no num">#1281</span><span class="tm num">09:12:55</span></div>
+      <div class="r2 num">GT-0426 · Within limit · bounds 1.9–5.6%</div>
+      <div class="r3 mono"><span>11490d59…f326</span><em>prev 1588ab… <i data-i="check"></i></em></div></div></div>
+<div class="skip num"><span></span>77 earlier records · all linked<span></span></div>
+<div class="rec " data-hs="Record #1203" data-toast="open the signed analysis plan."><span class="nd gold"><i data-i="doc"></i></span>
+      <div class="rb"><div class="r1"><b>Analysis plan</b><span class="no num">#1203</span><span class="tm num">G3 · week 12</span></div>
+      <div class="r2 num">Signed plan · levels and marks</div>
+      <div class="r3 mono"><span>ef75c4ad…490e</span><em>prev 88b36f… <i data-i="check"></i></em></div></div></div>
+<div class="rec " data-hs="Record #1202" data-go="08_model.html"><span class="nd gold"><i data-i="cpu"></i></span>
+      <div class="rb"><div class="r1"><b>Model file</b><span class="no num">#1202</span><span class="tm num">G3 · week 12</span></div>
+      <div class="r2 num">MobileNetV4 INT8 · v1.0 frozen</div>
+      <div class="r3 mono"><span>88b36f67…cc67</span><em>prev 7d7905… <i data-i="check"></i></em></div></div></div>
+    </div>
+  </div>
+  <div class="note nb"><i data-i="info"></i><span><b>A single-writer hash chain</b>, not a blockchain</span></div>
+  <div class="acts">
+    <div class="btn p" data-hs="Verify again" data-info="Checked again: 1,284 of 1,284 records link to the one before."><i data-i="refresh"></i>Verify again</div>
+    <div class="btn s" data-hs="Export chain" data-toast="export the chain as a file that anyone can re-check."><i data-i="download"></i>Export chain</div>
+  </div>
+</div>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — Guided capture</title><link rel="stylesheet" href="app.css">
+<style>
+.glass{background:rgba(22,26,24,.56);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.16);color:#fff}
+.top{position:absolute;top:44px;left:16px;right:16px;height:52px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.rb{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12)}
+.ttl{text-align:center}
+.ttl b{display:block;font-size:16px;font-weight:640;letter-spacing:-.01em;line-height:20px}
+.ttl .pg{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:3px;line-height:16px}
+.ttl .pg i{display:inline-block;width:18px;height:4px;border-radius:2px;background:rgba(255,255,255,.28)}
+.ttl .pg i.on{background:#7FE3A6}
+.vf{position:absolute;top:104px;left:0;right:0;height:520px;background:#B5B3AF;overflow:hidden}
+.vf:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(255,255,255,.10),rgba(0,0,0,.16))}
+.vf .img{position:absolute;left:21px;top:28px;width:348px;height:464px;border-radius:5px;box-shadow:0 3px 6px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.38)}
+.vf .img img{width:100%;height:100%;display:block;border-radius:5px;filter:var(--tray-filter)}
+/* tray outline guide */
+.guide{position:absolute;left:13px;top:20px;width:364px;height:480px;border-radius:12px;border:1px dashed rgba(127,227,166,.55)}
+.guide b{position:absolute;width:26px;height:26px;border:3px solid #7FE3A6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.guide b:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+.guide b:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.guide b:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0;border-radius:0 0 0 12px}
+.guide b:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.card-box{position:absolute;left:40px;top:52px;width:80px;height:80px;border:1.5px solid #7FE3A6;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.tag{position:absolute;height:28px;border-radius:14px;padding:0 11px 0 8px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:620;white-space:nowrap}
+.tag svg.i{width:14px;height:14px;color:#7FE3A6;stroke-width:2.4}
+.tag em{font-style:normal;color:rgba(255,255,255,.72);font-weight:520}
+.lv{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:27px;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.lv:before,.lv:after{content:"";position:absolute;background:rgba(255,255,255,.7)}
+.lv:before{left:-8px;right:-8px;top:50%;height:1px}.lv:after{top:-8px;bottom:-8px;left:50%;width:1px}
+.lv i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-8px 0 0 -5px;border-radius:7px;background:#7FE3A6;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 10px rgba(127,227,166,.8)}
+.checks{position:absolute;top:636px;left:16px;right:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ck{height:60px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);padding:9px 10px 0}
+.ck .h{display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,.62);font-size:11px;font-weight:650;letter-spacing:.03em}
+.ck .h svg.i{width:13px;height:13px;color:#7FE3A6;stroke-width:2.8}
+.ck b small{font-size:11.5px;font-weight:560;color:rgba(255,255,255,.7);margin-left:2px}
+.ck b{display:block;font-size:13.5px;font-weight:640;margin-top:5px;letter-spacing:-.01em;white-space:nowrap}
+.hashn{position:absolute;top:706px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.55)}
+.hashn svg.i{width:13px;height:13px}
+.ctl{position:absolute;left:0;right:0;top:730px;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.sh{width:78px;height:78px;border-radius:39px;border:4px solid #fff;display:grid;place-items:center}
+.sh i{width:60px;height:60px;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+.slots{display:flex;gap:6px;width:76px}
+.slots span{width:35px;height:46px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:650}
+.slots .a{border:1.5px solid #7FE3A6;color:#7FE3A6;background:rgba(127,227,166,.10)}
+.slots .b{border:1.5px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.45)}
+.side{width:76px;display:flex;justify-content:flex-end}
+</style></head><body>
+<div class="screen dark">
+  <div class="sb" data-t="10:38" data-off></div>
+  <div class="top">
+    <span class="rb" data-go="01_home.html" data-back="01_home" data-hs="Close"><i data-i="close"></i></span>
+    <div class="ttl"><b class="num">GT-0427 · BRRI dhan50</b><div class="pg"><i class="on"></i><i></i><span>Tray 1 of 2 · phone P1</span></div></div>
+    <span class="rb" data-hs="Capture help" data-toast="show the capture guide."><i data-i="help"></i></span>
+  </div>
+  <div class="vf">
+    <div class="img"><img src="../renders/tray.png" alt=""></div>
+    <div class="guide"><b></b><b></b><b></b><b></b></div>
+    <div class="card-box"></div>
+    <div class="tag glass num" style="left:128px;top:54px"><i data-i="check"></i>Scale card <em>18.4 px/mm</em></div>
+    <div class="tag glass" style="right:22px;top:454px;padding-left:9px"><i data-i="lock" style="color:#fff;stroke-width:2"></i>AE · AF · AWB locked</div>
+    <div class="lv"><i></i></div>
+    <div class="tag glass" style="left:22px;top:454px"><i data-i="check"></i>Tray in frame</div>
+  </div>
+  <div class="checks num">
+    <div class="ck"><div class="h">SCALE<i data-i="check"></i></div><b>18.4<small>px/mm</small></b></div>
+    <div class="ck"><div class="h">LEVEL<i data-i="check"></i></div><b>0.4°<small>tilt</small></b></div>
+    <div class="ck"><div class="h">LIGHT<i data-i="check"></i></div><b>Even</b></div>
+    <div class="ck"><div class="h">SPACING<i data-i="check"></i></div><b>0<small>touching</small></b></div>
+  </div>
+  <div class="hashn"><i data-i="link"></i>All checks passed · logged to the evidence chain as <b class="num" style="color:rgba(255,255,255,.85);font-weight:620;margin-left:-2px">#1282</b></div>
+  <div class="ctl">
+    <div class="slots"><span class="a" data-hs="Tray 1, current" data-stay>1</span><span class="b" data-hs="Tray 2" data-toast="move on to tray 2 after this photo.">2</span></div>
+    <div class="sh" data-go="03_analysing.html" data-hs="Shutter: take the photo"><i></i></div>
+    <div class="side"><span class="rb" data-hs="Torch" data-toast="switch the phone torch on or off."><i data-i="bolt"></i></span></div>
+  </div>
+</div>
+<script src="app.js"></script></body></html>

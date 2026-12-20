@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — Refer to lab</title><link rel="stylesheet" href="app.css">
+<style>
+.screen{--k:var(--navy);--k50:var(--navy-50);--k100:#D5D9EE}
+.body{position:absolute;top:98px;left:16px;right:16px}
+.plot{position:relative;margin:50px 24px 0;height:66px}
+.plot .zone{position:absolute;top:10px;height:28px}
+.plot .z1{left:0;width:28%;background:var(--g-50);border-radius:9px 0 0 9px}
+.plot .z2{left:28%;right:0;background:#F3F1EE;border-radius:0 9px 9px 0}
+.plot .trig{position:absolute;left:28%;top:-22px;height:70px;width:2px;margin-left:-1px;background:var(--gold);border-radius:1px}
+.plot .tl{position:absolute;left:28%;top:-42px;transform:translateX(-50%);font-size:11px;font-weight:680;color:var(--gold-700);background:var(--gold-50);border:1px solid #EBD79C;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.plot .ci{position:absolute;top:17px;height:14px;border-radius:7px;background:var(--k)}
+.plot .ci:before,.plot .ci:after{content:"";position:absolute;top:-4px;height:22px;width:2.5px;border-radius:2px;background:var(--k)}
+.plot .ci:before{left:0}.plot .ci:after{right:0}
+.plot .pt{position:absolute;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:10px;background:#fff;border:4.5px solid var(--k);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.plot .lab{position:absolute;top:-17px;background:#fff;padding:0 3px;border-radius:4px;font-size:12px;font-weight:680;color:var(--k);transform:translateX(-50%)}
+.plot .ax{position:absolute;top:47px;font-size:11.5px;color:var(--mut-2);transform:translateX(-50%)}
+.plot .ax:before{content:"";position:absolute;left:50%;top:-6px;height:4px;width:1px;background:var(--rule)}
+.key{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:4px 14px 12px}
+.key div{border-radius:12px;padding:6px 0 6px;text-align:center;font-size:11.5px;font-weight:620;color:var(--mut);border:1px solid transparent}
+.key svg{display:block;margin:0 auto 4px}
+.key small{display:block;font-size:11.5px;font-weight:500;color:var(--mut-2);margin-top:0}
+.key .on{background:var(--k50);color:var(--k);border-color:var(--k100)}
+.key .on small{color:var(--k);opacity:.8}
+.dec{padding:0;overflow:hidden;border-color:var(--k100);box-shadow:var(--sh-2)}
+.dec .hd{display:flex;gap:14px;padding:16px 18px 14px;background:linear-gradient(180deg,var(--k50) 0%,#fff 135%)}
+.dec .bd{width:52px;height:52px;border-radius:26px;background:var(--k);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 16px -8px var(--k)}
+.dec .bd svg.i{width:26px;height:26px;stroke-width:2.1}
+.dec .ov{color:var(--k);opacity:.85}
+.dec h1{font-size:34px;line-height:36px;font-weight:720;letter-spacing:-.03em;color:var(--k);margin-top:3px}
+.dec .l2{font-size:18.5px;font-weight:640;letter-spacing:-.018em;line-height:24px;margin-top:6px}
+.dec .l3{font-size:12.5px;color:var(--mut);line-height:18px;margin-top:2px;white-space:nowrap}
+.dec .l3 b{color:var(--ink);font-weight:620}
+.why{display:flex;gap:8px;align-items:flex-start;margin:0 18px 12px;font-size:12px;line-height:16px;color:var(--mut)}
+.why svg.i{width:15px;height:15px;color:var(--k);margin-top:.5px}.why b{color:var(--ink);font-weight:620}
+.acts{position:absolute;left:16px;right:16px;bottom:28px;display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+.acts .btn{height:52px;font-size:15px;gap:8px}
+.so{height:34px;border-radius:12px;background:var(--gold-50);border:1px solid #EFDFAE;justify-content:center}
+.so b{color:#6E5005}
+
+.dec .l2{font-size:17.5px}
+.unk{margin-top:10px;padding:13px 18px 13px;border-radius:22px;border-color:#F0D2CE}
+.unk .hd{display:flex;align-items:center;gap:9px}
+.unk .hd .ic{width:30px;height:30px;border-radius:10px;background:var(--flag-50);color:var(--c-unf);display:grid;place-items:center;flex:none}
+.unk .hd .ic svg.i{width:17px;height:17px;stroke-width:2}
+.unk .hd b{flex:1;font-size:15px;font-weight:670;letter-spacing:-.012em;white-space:nowrap}
+.unk p{font-size:12.5px;line-height:17px;color:var(--mut);margin-top:8px}
+.unk p b{color:var(--ink);font-weight:620}
+.hist{position:relative;height:50px;margin-top:22px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--rule)}
+.hist i{flex:1;border-radius:2px 2px 0 0;display:block}
+.hist i.k{background:#BFD9C8}.hist i.u{background:var(--c-unf)}
+.hist .tau{position:absolute;left:32.4%;top:-16px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
+.hist .tau span{position:absolute;left:5px;top:-3px;font-size:11px;font-weight:650;white-space:nowrap}
+.hax{display:flex;justify-content:space-between;font-size:11px;color:var(--mut-2);margin-top:4px}
+.hax b{font-weight:600;color:var(--c-unf)}
+.xw{display:flex;align-items:center;gap:8px;margin-top:10px;height:36px;border-radius:12px;background:#EEF1EF;color:var(--mut);padding:0 12px;font-size:12px;white-space:nowrap}
+.xw svg.i{width:16px;height:16px}.xw b{color:var(--ink);font-weight:640}
+.meta{margin:9px 0 0;white-space:nowrap;font-size:11.5px;color:var(--mut);line-height:17px;text-align:center}
+</style></head><body>
+<div class="screen">
+  <div class="sb" data-t="08:48" data-off></div>
+  <div class="bar"><span class="ib" data-go="01_home.html" data-back="01_home" data-hs="Back"><i data-i="back"></i></span>
+    <div class="t"><b class="num">Sample GT-0425</b><span>Claimed: BRRI dhan29 (parboiled)</span></div>
+    <span class="ib" data-go="07_evidence.html" data-hs="Open the evidence log"><i data-i="link"></i></span></div>
+  <div class="body">
+    <div class="card dec">
+      <div class="hd"><span class="bd"><i data-i="flask"></i></span>
+        <div><span class="ov">Screening decision</span><h1>Refer to lab</h1>
+          <div class="l2 num">Too close to call from photos</div>
+          <div class="l3 num">Bounds <b>5.1–21.4%</b> lie on both sides of 7%</div></div></div>
+      <div class="plot num">
+        <div class="zone z1"></div><div class="zone z2"></div>
+        <span class="ci" style="left:20.4%;width:65.2%"></span><span class="trig"></span><span class="tl">7% trigger</span><span class="pt" style="left:49.6%"></span>
+        <span class="lab" style="left:21.4%">5.1</span><span class="lab" style="left:49.6%;font-size:13.5px;top:-18px">12.4%</span><span class="lab" style="left:85.6%">21.4</span>
+        <span class="ax" style="left:0%">0</span><span class="ax" style="left:20%">5</span><span class="ax" style="left:40%">10</span><span class="ax" style="left:60%">15</span><span class="ax" style="left:80%">20</span><span class="ax" style="left:100%">25%</span>
+      </div>
+      <div class="key">
+        <div><svg width="46" height="12" viewBox="0 0 46 12"><path d="M23 0v12" stroke="#D9A21B" stroke-width="1.5"/><rect x="4" y="4" width="14" height="4" rx="2" fill="currentColor"/></svg>Within limit<small>upper bound &lt; 7%</small></div>
+        <div class="on"><svg width="46" height="12" viewBox="0 0 46 12"><path d="M23 0v12" stroke="#D9A21B" stroke-width="1.5"/><rect x="15" y="4" width="16" height="4" rx="2" fill="currentColor"/></svg>Refer to lab<small>every other case</small></div>
+        <div><svg width="46" height="12" viewBox="0 0 46 12"><path d="M23 0v12" stroke="#D9A21B" stroke-width="1.5"/><rect x="28" y="4" width="14" height="4" rx="2" fill="currentColor"/></svg>Flag<small>lower bound &gt; 7%</small></div>
+      </div>
+    </div>
+
+    <div class="card unk num">
+      <div class="hd"><span class="ic"><i data-i="help"></i></span><b>Unfamiliar rice notice</b><span class="chip flag sm">11.6% · limit 7.1%</span></div>
+      <p><b>113 of 973 grains</b> match none of the four trained varieties. The app does not guess a name for them.</p>
+      <div class="hist"><i class="u" style="height:3%"></i><i class="u" style="height:3%"></i><i class="u" style="height:5%"></i><i class="u" style="height:10%"></i><i class="u" style="height:21%"></i><i class="u" style="height:29%"></i><i class="u" style="height:27%"></i><i class="u" style="height:19%"></i><i class="u" style="height:9%"></i><i class="k" style="height:4%"></i><i class="k" style="height:3%"></i><i class="k" style="height:3%"></i><i class="k" style="height:3%"></i><i class="k" style="height:7%"></i><i class="k" style="height:14%"></i><i class="k" style="height:26%"></i><i class="k" style="height:50%"></i><i class="k" style="height:73%"></i><i class="k" style="height:90%"></i><i class="k" style="height:95%"></i><i class="k" style="height:85%"></i><i class="k" style="height:64%"></i><i class="k" style="height:44%"></i><i class="k" style="height:23%"></i><i class="k" style="height:10%"></i><i class="k" style="height:4%"></i><i class="k" style="height:3%"></i><i class="k" style="height:3%"></i><div class="tau"><span>rejection level</span></div></div>
+      <div class="hax"><b>rejected as unfamiliar</b><span>max-logit score per grain →</span></div>
+      <div class="xw" data-hs="Heat maps withheld" data-info="No heat map is shown for a rejected grain: there is no trained variety to explain."><i data-i="eyeoff"></i><span><b>Heat maps withheld</b> for rejected grains</span></div>
+    </div>
+    <div class="meta num">1,004 objects · 2 trays · 31 broken set aside · 973 scored</div>
+    <div class="note so" style="margin-top:8px"><i data-i="info"></i><span><b>Screening only</b> — not a laboratory result</span></div>
+  </div>
+  <div class="acts">
+    <div class="btn p" data-hs="Prepare lab referral" data-toast="prepare a referral sheet for the laboratory, with the photos and their hashes." style="background:var(--navy);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 22px -10px rgba(43,58,140,.65)"><i data-i="send"></i>Prepare lab referral</div>
+    <div class="btn s" data-go="07_evidence.html" data-hs="Evidence log" style="color:var(--navy);border-color:#D5D9EE"><i data-i="link"></i>Evidence log</div>
+  </div>
+</div>
+<script src="app.js"></script></body></html>

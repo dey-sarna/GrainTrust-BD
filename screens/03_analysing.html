@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — Analysing</title><link rel="stylesheet" href="app.css">
+<style>
+.tray{position:absolute;left:24px;top:102px;width:342px;height:456px;border-radius:24px;box-shadow:var(--sh-2)}
+.z{position:absolute;inset:-6px -4.5px}
+.dim{position:absolute;left:0;right:0;bottom:0;background:rgba(6,10,8,.34)}
+.scan{position:absolute;left:0;right:0;height:56px;margin-top:-56px;background:linear-gradient(180deg,rgba(127,227,166,0),rgba(127,227,166,.20));border-bottom:1.5px solid #9BF0BD;box-shadow:0 6px 18px rgba(127,227,166,.45)}
+.pill{position:absolute;left:12px;top:12px;height:28px;padding:0 12px 0 10px;border-radius:14px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:620;color:#fff;background:rgba(22,26,24,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16)}
+.pill i{width:7px;height:7px;border-radius:4px;background:#7FE3A6;box-shadow:0 0 8px #7FE3A6}
+.cnt{position:absolute;left:28px;right:28px;top:574px;display:flex;align-items:flex-end;justify-content:space-between}
+.cnt .n{font-size:44px;line-height:44px;font-weight:700;letter-spacing:-.035em}
+.cnt .l{font-size:13.5px;color:var(--mut);line-height:18px;margin:0 0 4px 10px;flex:1}
+.cnt .l b{display:block;color:var(--ink);font-weight:630;font-size:14.5px}
+.cnt .p{font-size:15px;font-weight:660;color:var(--g);margin-bottom:5px}
+.steps{position:absolute;left:24px;right:24px;top:640px;height:108px;border-radius:22px;padding:20px 10px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.st{position:relative;text-align:center}
+.st .c{position:relative;z-index:1;width:28px;height:28px;border-radius:14px;margin:0 auto;display:grid;place-items:center;font-size:12.5px;font-weight:680;background:#EEF2EF;color:var(--mut-2)}
+.st:not(:last-child):after{content:"";position:absolute;left:calc(50% + 19px);right:calc(-50% + 19px);top:13px;height:2px;border-radius:1px;background:var(--rule-2)}
+.st b{display:block;font-size:13px;font-weight:640;margin-top:8px;color:var(--mut)}
+.st small{display:block;font-size:11.5px;color:var(--mut-2);line-height:13px;margin-top:1px}
+.st.on .c{background:var(--g);color:#fff;box-shadow:0 0 0 4px var(--g-100)}
+.st.on b{color:var(--ink)} .st.on small{color:var(--mut)}
+.st.done .c{background:var(--g-50);color:var(--g)} .st.done b{color:var(--ink)} .st.done:after{background:var(--g) !important}
+.st .c svg.i{width:14px;height:14px;stroke-width:2.8}
+.foot{position:absolute;left:0;right:0;top:768px;justify-content:center}
+.foot svg.i{color:var(--mut)}
+</style></head><body>
+<div class="screen">
+  <div class="sb" data-t="10:39" data-off></div>
+  <div class="bar"><span class="ib" data-go="02_capture.html" data-back="02_capture" data-hs="Close"><i data-i="close"></i></span>
+    <div class="t"><b class="num">Analysing GT-0427</b><span>Tray 1 of 2 · BRRI dhan50 claimed</span></div></div>
+  <div class="tray"><div class="z"><img src="../renders/tray.png" alt=""><svg class="ovl" id="ov"></svg>
+    <div class="dim" id="dim"></div><div class="scan" id="scan"></div></div>
+    <div class="pill"><i></i><span id="ptxt">Outlining grains</span></div></div>
+  <div class="cnt num"><span class="n" id="n">0</span><span class="l"><b>grains outlined</b>so far on tray 1</span><span class="p" id="pc">64%</span></div>
+  <div class="card steps" id="steps" data-go="04_result.html" data-hs="Skip to the result">
+    <div class="st on"><div class="c">1</div><b>Segment</b><small>outline every<br>grain</small></div>
+    <div class="st"><div class="c">2</div><b>Classify</b><small>variety, or<br>unfamiliar</small></div>
+    <div class="st"><div class="c">3</div><b>Estimate</b><small>share and its<br>bounds</small></div>
+    <div class="st"><div class="c">4</div><b>Decide</b><small>against the<br>7% trigger</small></div>
+  </div>
+  <div class="note foot"><i data-i="cpu"></i><span>On-device model, offline · <b>MobileNetV4 INT8</b> · v1.0</span></div>
+</div>
+<script src="grains.js"></script><script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function draw(f){ // f = fraction of the tray already scanned
+  const y=f*GT.H; GTUI.grainSVG($('ov'),{mode:'outline',filter:g=>g[2]<y});
+  $('n').textContent=GT.grains.filter(g=>g[2]<y).length; $('pc').textContent=Math.round(f*100)+'%';
+  $('scan').style.top=(f*100)+'%'; $('dim').style.top=(f*100)+'%'; $('scan').style.display=f>=1?'none':'';
+}
+function step(k){[...$('steps').children].forEach((s,i)=>{s.className='st'+(i<k?' done':i===k?' on':'');
+  s.querySelector('.c').innerHTML=i<k?'<i data-i="check"></i>':(i+1);});GTUI.icons($('steps'));}
+draw(.64);
+if(location.hash==='#p'){ // live prototype: animate, then move on to the result
+  let t0=null;const D=2600;
+  (function tick(t){t0=t0||t;const f=Math.min(1,(t-t0)/D);draw(f);
+    if(f<1)requestAnimationFrame(tick);else{
+      $('ptxt').textContent='Classifying';step(1);
+      setTimeout(()=>{$('ptxt').textContent='Estimating share';step(2);},700);
+      setTimeout(()=>{$('ptxt').textContent='Deciding';step(3);},1300);
+      setTimeout(()=>{location.href='04_result.html#p';},1900);}})(performance.now());
+}
+</script></body></html>

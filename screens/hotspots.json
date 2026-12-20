@@ -1,0 +1,677 @@
+{
+"01_home": [
+{
+"l": "Language: English or Bangla",
+"r": [
+271.4,
+52,
+98.6,
+32
+],
+"br": 16,
+"toast": "switch the app to Bangla."
+},
+{
+"l": "Claimed variety: BRRI dhan28",
+"r": [
+39,
+213.2,
+152,
+60
+],
+"br": 16,
+"toast": "set the claimed variety to BRRI dhan28."
+},
+{
+"l": "Claimed variety: BRRI dhan29",
+"r": [
+199,
+213.2,
+152,
+60
+],
+"br": 16,
+"toast": "set the claimed variety to BRRI dhan29."
+},
+{
+"l": "Claimed variety: BRRI dhan34",
+"r": [
+39,
+281.2,
+152,
+60
+],
+"br": 16,
+"toast": "set the claimed variety to BRRI dhan34."
+},
+{
+"l": "Claimed variety: BRRI dhan50, selected",
+"r": [
+199,
+281.2,
+152,
+60
+],
+"br": 16,
+"info": "BRRI dhan50 is the claimed variety for this sample."
+},
+{
+"l": "Sample GT-0427: open its result",
+"r": [
+24,
+364.2,
+342,
+60
+],
+"br": 20,
+"go": "04_result"
+},
+{
+"l": "Start guided capture",
+"r": [
+24,
+436.2,
+342,
+54
+],
+"br": 27,
+"go": "02_capture"
+},
+{
+"l": "Chain verified: open the evidence log",
+"r": [
+256.3,
+506.2,
+109.7,
+22
+],
+"br": 11,
+"go": "07_evidence"
+},
+{
+"l": "Sample GT-0426, within limit",
+"r": [
+24,
+530.2,
+342,
+54
+],
+"br": 0,
+"toast": "open GT-0426: within limit, bounds 1.9–5.6%."
+},
+{
+"l": "Sample GT-0425, refer to lab",
+"r": [
+24,
+584.2,
+342,
+54
+],
+"br": 0,
+"go": "06_refer"
+},
+{
+"l": "Sample GT-0424, flag",
+"r": [
+24,
+638.2,
+342,
+54
+],
+"br": 0,
+"toast": "open GT-0424: flag, bounds 15.2–28.7%."
+},
+{
+"l": "Samples tab, current",
+"r": [
+41.7,
+767,
+84,
+77
+],
+"br": 0,
+"stay": true
+},
+{
+"l": "Evidence tab",
+"r": [
+153,
+767,
+84,
+77
+],
+"br": 0,
+"go": "07_evidence"
+},
+{
+"l": "Model tab",
+"r": [
+264.3,
+767,
+84,
+77
+],
+"br": 0,
+"go": "08_model"
+}
+],
+"02_capture": [
+{
+"l": "Close",
+"r": [
+16,
+48,
+44,
+44
+],
+"br": 22,
+"go": "01_home",
+"back": "01_home"
+},
+{
+"l": "Capture help",
+"r": [
+330,
+48,
+44,
+44
+],
+"br": 22,
+"toast": "show the capture guide."
+},
+{
+"l": "Tray 1, current",
+"r": [
+34,
+749,
+35,
+46
+],
+"br": 9,
+"stay": true
+},
+{
+"l": "Tray 2",
+"r": [
+75,
+749,
+35,
+46
+],
+"br": 9,
+"toast": "move on to tray 2 after this photo."
+},
+{
+"l": "Shutter: take the photo",
+"r": [
+156,
+733,
+78,
+78
+],
+"br": 39,
+"go": "03_analysing"
+},
+{
+"l": "Torch",
+"r": [
+312,
+750,
+44,
+44
+],
+"br": 22,
+"toast": "switch the phone torch on or off."
+}
+],
+"03_analysing": [
+{
+"l": "Close",
+"r": [
+8,
+46,
+44,
+44
+],
+"br": 22,
+"go": "02_capture",
+"back": "02_capture"
+},
+{
+"l": "Skip to the result",
+"r": [
+24,
+640,
+342,
+108
+],
+"br": 22,
+"go": "04_result"
+}
+],
+"04_result": [
+{
+"l": "Back",
+"r": [
+8,
+46,
+44,
+44
+],
+"br": 22,
+"go": "01_home",
+"back": "01_home"
+},
+{
+"l": "Open the evidence log",
+"r": [
+338,
+46,
+44,
+44
+],
+"br": 22,
+"go": "07_evidence"
+},
+{
+"l": "Screening only",
+"r": [
+16,
+711.8,
+358,
+34
+],
+"br": 12,
+"info": "Screening only: a flag is a reason to test in a laboratory, not a laboratory result."
+},
+{
+"l": "View grain map",
+"r": [
+16,
+764,
+186.1,
+52
+],
+"br": 26,
+"go": "05_grainmap"
+},
+{
+"l": "Evidence log",
+"r": [
+212.1,
+764,
+161.9,
+52
+],
+"br": 26,
+"go": "07_evidence"
+}
+],
+"05_grainmap": [
+{
+"l": "Back",
+"r": [
+8,
+46,
+44,
+44
+],
+"br": 22,
+"go": "04_result",
+"back": "04_result"
+},
+{
+"l": "Tray 1, current",
+"r": [
+243.3,
+55,
+61.8,
+26
+],
+"br": 13,
+"stay": true
+},
+{
+"l": "Tray 2",
+"r": [
+305.2,
+55,
+61.8,
+26
+],
+"br": 13,
+"toast": "show the grain map of tray 2."
+},
+{
+"l": "Grain map: tap a grain to see its card",
+"r": [
+30,
+152,
+330,
+440
+],
+"br": 22,
+"grains": true
+}
+],
+"card": {
+"sdot": [
+20,
+628,
+10,
+10
+],
+"scls": [
+39,
+622,
+219.8,
+22
+],
+"sid": [
+267.8,
+624.6,
+102.2,
+16.9
+],
+"crop": [
+20,
+654,
+86,
+86
+],
+"cam": [
+120,
+654,
+86,
+86
+],
+"camlab": [
+120,
+745,
+86,
+14.8
+],
+"k1": [
+220,
+657,
+57,
+16.9
+],
+"v1": [
+285.3,
+655,
+84.7,
+18.2
+],
+"v2": [
+339.3,
+683.6,
+30.7,
+18.2
+],
+"v3": [
+277.4,
+712.2,
+92.6,
+18.2
+],
+"v4": [
+282.8,
+740.8,
+87.2,
+18.2
+],
+"ver": [
+20,
+777.4,
+350,
+36
+],
+"vtxt": [
+57,
+786.9,
+252.3,
+16.9
+]
+},
+"06_refer": [
+{
+"l": "Back",
+"r": [
+8,
+46,
+44,
+44
+],
+"br": 22,
+"go": "01_home",
+"back": "01_home"
+},
+{
+"l": "Open the evidence log",
+"r": [
+338,
+46,
+44,
+44
+],
+"br": 22,
+"go": "07_evidence"
+},
+{
+"l": "Heat maps withheld",
+"r": [
+35,
+627.8,
+320,
+36
+],
+"br": 12,
+"info": "No heat map is shown for a rejected grain: there is no trained variety to explain."
+},
+{
+"l": "Prepare lab referral",
+"r": [
+16,
+764,
+186.1,
+52
+],
+"br": 26,
+"toast": "prepare a referral sheet for the laboratory, with the photos and their hashes."
+},
+{
+"l": "Evidence log",
+"r": [
+212.1,
+764,
+161.9,
+52
+],
+"br": 26,
+"go": "07_evidence"
+}
+],
+"07_evidence": [
+{
+"l": "Back",
+"r": [
+8,
+46,
+44,
+44
+],
+"br": 22,
+"go": "04_result",
+"back": "04_result"
+},
+{
+"l": "Model and device",
+"r": [
+338,
+46,
+44,
+44
+],
+"br": 22,
+"go": "08_model"
+},
+{
+"l": "Record #1284",
+"r": [
+31,
+265.6,
+328,
+70.1
+],
+"br": 0,
+"go": "04_result"
+},
+{
+"l": "Record #1283",
+"r": [
+31,
+335.6,
+328,
+71.1
+],
+"br": 0,
+"toast": "open the photo of tray 2."
+},
+{
+"l": "Record #1282",
+"r": [
+31,
+406.7,
+328,
+71.1
+],
+"br": 0,
+"toast": "open the photo of tray 1."
+},
+{
+"l": "Record #1281",
+"r": [
+31,
+477.8,
+328,
+71.1
+],
+"br": 0,
+"toast": "open GT-0426: within limit, bounds 1.9–5.6%."
+},
+{
+"l": "Record #1203",
+"r": [
+31,
+575.3,
+328,
+70.1
+],
+"br": 0,
+"toast": "open the signed analysis plan."
+},
+{
+"l": "Record #1202",
+"r": [
+31,
+645.4,
+328,
+71.1
+],
+"br": 0,
+"go": "08_model"
+},
+{
+"l": "Verify again",
+"r": [
+16,
+764,
+174,
+52
+],
+"br": 26,
+"info": "Checked again: 1,284 of 1,284 records link to the one before."
+},
+{
+"l": "Export chain",
+"r": [
+200,
+764,
+174,
+52
+],
+"br": 26,
+"toast": "export the chain as a file that anyone can re-check."
+}
+],
+"08_model": [
+{
+"l": "Back",
+"r": [
+8,
+46,
+44,
+44
+],
+"br": 22,
+"go": "01_home",
+"back": "01_home"
+},
+{
+"l": "Phone P1",
+"r": [
+16,
+323.8,
+114,
+96.3
+],
+"br": 18,
+"info": "P1 is the reference phone. It photographs every tray."
+},
+{
+"l": "Phone P2",
+"r": [
+138,
+323.8,
+114,
+96.3
+],
+"br": 18,
+"info": "P2 is the second phone. It also photographs every tray."
+},
+{
+"l": "Phone P3, held out",
+"r": [
+260,
+323.8,
+114,
+96.3
+],
+"br": 18,
+"info": "P3 is held out: it is never used in training, tuning or calibration."
+},
+{
+"l": "Pre-registered checks",
+"r": [
+16,
+454.9,
+358,
+198
+],
+"br": 22,
+"info": "Each check is run once, on sealed lots, after the models are frozen. H3 is the decisive test."
+},
+{
+"l": "Frozen model record: open the evidence log",
+"r": [
+16,
+770,
+358,
+44
+],
+"br": 14,
+"go": "07_evidence"
+}
+]
+}

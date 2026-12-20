@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrainTrust-BD: is this rice what the label says?</title>
+<meta name="description" content="GrainTrust-BD is a proposed phone app that checks a tray of milled rice against the variety on its label. Try the clickable app prototype in 3D, or scroll to see how it works. Capstone proposal by Sarna Dey, Soumadri and Faiyaz, Department of CSE, BAIUST.">
+<meta name="author" content="Sarna Dey, Soumadri, Faiyaz">
+<meta name="theme-color" content="#EEF2EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrainTrust-BD: is this rice what the label says?">
+<meta property="og:description" content="Try the GrainTrust app prototype in 3D, or scroll to follow one tray of rice from photo to sealed report. Capstone proposal, Department of CSE, BAIUST.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23176B3A'/%3E%3Cellipse cx='32' cy='32' rx='9.5' ry='21' transform='rotate(35 32 32)' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{--green:#176B3A;--gold:#D9A21B;--gold7:#8F6705;--ink:#1D2125;--muted:#56616A;--rule:#C9D3CC;--bg:#E7ECE7;--flag:#B3352C;
+    --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+    --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);--top:52px;--col:min(470px,37vw);--pad:max(44px,5vw)}
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%;scroll-snap-type:y proximity;overscroll-behavior-y:none;background:var(--bg)}
+  html.lock{overflow:hidden}
+  body{font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 90% at 58% 30%,#F7F9F5 0%,var(--bg) 58%,#D3DBD4 100%)}
+  #gl{position:fixed;left:0;top:0;display:block;outline:none;touch-action:pan-y;opacity:0;transition:opacity .9s ease;z-index:0}
+  body.ready #gl{opacity:1}
+  button{font-family:var(--f)}
+  #track{position:relative;pointer-events:none}
+  #track section{height:100vh;height:100svh;scroll-snap-align:start}
+  #top{position:fixed;left:0;right:0;top:0;height:calc(var(--top) + var(--sat));padding:var(--sat) calc(20px + var(--sar)) 0 calc(var(--pad) + var(--sal));z-index:6;display:flex;align-items:center;justify-content:space-between;
+    background:rgba(238,242,238,.72);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid rgba(30,35,40,.07)}
+  .brand{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;font:680 15px/1 var(--f);letter-spacing:-.01em}
+  .brand i{width:22px;height:22px;border-radius:7px;background:var(--green);display:grid;place-items:center}
+  .brand i:before{content:"";width:7px;height:15px;border-radius:50%;background:#fff;transform:rotate(35deg)}
+  .brand em{font-style:normal;color:var(--green)}
+  #top nav{display:flex;gap:4px}
+  #top nav button{all:unset;box-sizing:border-box;cursor:pointer;height:34px;padding:0 13px;border-radius:17px;font:540 13.5px/34px var(--f);color:var(--muted);transition:color .2s,background .2s;touch-action:manipulation;white-space:nowrap}
+  #top nav button:hover{color:var(--ink)} #top nav button.on{color:var(--green);background:rgba(23,107,58,.09);font-weight:620}
+  #top nav .s{display:none}
+  button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  #prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--green);transform-origin:0 50%;transform:scaleX(0)}
+  .tx{position:fixed;left:calc(var(--pad) + var(--sal));width:var(--col);top:50%;z-index:2;opacity:0;pointer-events:none;will-change:opacity,transform}
+  .tx .k{font:650 12.5px/1 var(--f);letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-variant-numeric:tabular-nums}
+  .tx .k b{font-weight:650;color:var(--muted);margin-left:10px}
+  .tx h1{font:730 clamp(38px,4.5vw,64px)/1.04 var(--f);letter-spacing:-.035em;text-wrap:balance}
+  .tx h2{font:720 clamp(30px,3.3vw,46px)/1.08 var(--f);letter-spacing:-.03em;margin-top:14px;text-wrap:balance}
+  .tx p{font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--muted);margin-top:16px;text-wrap:pretty}
+  .tx h1+p{font-size:clamp(17px,1.45vw,21px);margin-top:20px}
+  .cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .cta button{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 22px;border-radius:24px;font:620 15.5px/48px var(--f);display:flex;align-items:center;gap:8px;touch-action:manipulation;transition:transform .25s var(--ease),box-shadow .25s;white-space:nowrap}
+  .cta button:active{transform:scale(.97)}
+  .cta button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .cta .p{background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 22px -10px rgba(23,107,58,.7)}
+  .cta .s{background:rgba(255,255,255,.8);color:var(--green);border:1px solid rgba(23,107,58,.18)}
+  .cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .ill{display:flex;align-items:center;gap:7px;margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.3}
+  .ill:before{content:"";flex:none;width:6px;height:6px;border-radius:3px;background:var(--gold)}
+  .credit{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .credit b{font-weight:620;color:var(--ink)}
+  /* screen pills (hero and app sections) */
+  #bar{position:fixed;left:50%;bottom:calc(22px + var(--sab));transform:translateX(-50%);z-index:4;max-width:calc(100vw - 20px - var(--sal) - var(--sar));display:flex;padding:5px;gap:2px;
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid rgba(30,35,40,.08);box-shadow:0 10px 40px rgba(20,40,30,.14);opacity:0}
+  #bar::-webkit-scrollbar{display:none}
+  #bar button{all:unset;box-sizing:border-box;flex:0 0 auto;cursor:pointer;white-space:nowrap;height:40px;padding:0 15px;border-radius:20px;font:520 13.5px/40px var(--f);color:var(--muted);transition:background .25s,color .25s,opacity .25s;touch-action:manipulation}
+  #bar button:hover{color:var(--ink)} #bar button.on{background:var(--green);color:#fff;font-weight:620}
+  #bar button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  #bar .bk{width:40px;padding:0;display:grid;place-items:center;color:var(--green);position:sticky;left:0;background:rgba(255,255,255,.97);box-shadow:-10px 0 0 rgba(255,255,255,.97);z-index:1}
+  #bar .bk::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,0));pointer-events:none} #bar{scroll-padding-left:60px}
+  #bar .bk[disabled]{opacity:.32;cursor:default} #bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hint{position:fixed;right:calc(64px + var(--sar));bottom:calc(30px + var(--sab));font-size:12.5px;color:var(--muted);text-align:right;line-height:1.6;z-index:2;opacity:0}
+  #rail{position:fixed;right:calc(18px + var(--sar));top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:2px}
+  #rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:26px;padding-left:20px}
+  #rail i{display:block;width:6px;height:6px;border-radius:3px;background:#B9C4BC;transition:height .35s var(--ease),background .3s}
+  #rail span{font:560 12px/1 var(--f);color:var(--muted);opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s var(--ease);white-space:nowrap;background:rgba(255,255,255,.85);padding:5px 9px;border-radius:9px}
+  #rail button:hover span,#rail button:focus-visible span{opacity:1;transform:none}
+  #rail button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:9px}
+  #rail .on i{height:20px;background:var(--green)} #rail .past i{background:#8DB9A0}
+  #labels{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .lb{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform,opacity;font:620 13px/1 var(--f);font-variant-numeric:tabular-nums}
+  .lb.c{display:flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid rgba(30,35,40,.08);box-shadow:0 4px 14px rgba(20,40,30,.10);color:var(--ink)}
+  .lb.c i{width:8px;height:8px;border-radius:4px}
+  .lb.c em{font-style:normal;color:var(--muted);font-weight:520}
+  .lb.n{font-size:14px;font-weight:700;color:var(--flag);text-shadow:0 0 6px #fff,0 0 6px #fff,0 0 2px #fff}
+  .lb.n.big{font-size:18px}
+  .lb.ax{font-size:12px;font-weight:520;color:var(--muted)}
+  .lb.t{font-size:12px;font-weight:680;color:var(--gold7);background:#FBF3DF;border:1px solid #EBD79C;padding:4px 8px;border-radius:10px}
+  .lb.d{display:flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 7px;border-radius:18px;background:var(--flag);color:#fff;font-size:14px;box-shadow:0 10px 22px -10px rgba(179,53,44,.8)}
+  .lb.d i{width:22px;height:22px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+  .lb.d svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .lb.d em{font-style:normal;font-weight:500;opacity:.85}
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));z-index:12;max-width:min(430px,calc(100vw - 28px));padding:11px 16px;border-radius:16px;background:rgba(29,33,37,.94);color:#fff;font-size:13.5px;line-height:1.4;text-align:center;
+    box-shadow:0 14px 40px rgba(10,20,15,.3);opacity:0;transform:translate(-50%,10px);transition:opacity .25s ease,transform .35s var(--ease);pointer-events:none;-webkit-user-select:text;user-select:text}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  #toast b{font-weight:650;color:#F1D27A}
+  html.lock #toast{bottom:calc(22px + var(--sab))}
+  /* "Try the app": flat, full-size phone with real buttons over every control */
+  #try{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(8px + var(--sat)) 8px calc(8px + var(--sab));
+    background:rgba(226,232,227,.86);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);overflow:auto;overscroll-behavior:contain}
+  #try.on{display:flex;animation:tin .32s var(--ease)}
+  @keyframes tin{from{opacity:0}}
+  #try .tb{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #try .tb span{flex:1;text-align:center;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #try .tb button{all:unset;box-sizing:border-box;cursor:pointer;height:40px;padding:0 15px;border-radius:20px;background:rgba(255,255,255,.9);border:1px solid rgba(30,35,40,.09);font:620 13.5px/38px var(--f);color:var(--green);display:flex;align-items:center;gap:5px;touch-action:manipulation;white-space:nowrap}
+  #try .tb button[disabled]{opacity:.35;cursor:default}
+  #try .tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  #try .tb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  #try .ph{flex:none;position:relative;overflow:hidden;background:#F4F6F3;box-shadow:0 0 0 5px #171a19,0 0 0 6px #454b48,0 30px 70px rgba(10,30,20,.35);animation:pin .4s var(--ease);touch-action:pan-y}
+  @keyframes pin{from{transform:translateY(22px) scale(.965);opacity:.4}}
+  #try .ph canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #hsb{position:absolute;inset:0}
+  #hsb button{all:unset;position:absolute;cursor:pointer;touch-action:manipulation}
+  #hsb button:focus-visible{outline:2.5px solid var(--gold);outline-offset:1px;border-radius:10px}
+  /* about panel */
+  #about{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:rgba(20,30,24,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-user-select:text;user-select:text}
+  #about.on{display:grid}
+  #about .pn{width:min(430px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:26px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(10,30,20,.35);animation:pop .38s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+  #about .bk{font:650 11.5px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  #about h2{font:720 24px/1.2 var(--f);letter-spacing:-.02em;margin-top:8px}
+  #about .sub{font-size:14px;color:var(--muted);line-height:1.45;margin-top:6px;font-style:italic}
+  #about dl{margin-top:16px;border-top:1px solid #E4EAE6}
+  #about dl div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #E4EAE6;font-size:14.5px;line-height:1.45}
+  #about dt{flex:0 0 96px;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+  #about dd{flex:1} #about dd b{font-weight:640} #about dd span{color:var(--muted)}
+  #about .fine{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:14px}
+  #about .cl{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;height:48px;border-radius:24px;background:var(--green);color:#fff;text-align:center;font:620 15px/48px var(--f)}
+  #loader{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--muted);font-size:13px;letter-spacing:.04em;transition:opacity .5s ease;pointer-events:none}
+  #loader i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(23,107,58,.18);border-top-color:var(--green);animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  body.ready #loader,body.nowebgl #loader{opacity:0}
+  /* no-WebGL fallback: an ordinary page */
+  #fallback{display:none;padding:calc(var(--top) + var(--sat) + 36px) 0 calc(48px + var(--sab));-webkit-user-select:text;user-select:text}
+  #fallback .in{max-width:760px;margin:0 auto;padding:0 24px}
+  #fallback h1{font:730 clamp(30px,6vw,48px)/1.08 var(--f);letter-spacing:-.03em}
+  #fallback p{font-size:16px;color:var(--muted);line-height:1.5;margin-top:12px}
+  #fallback .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 14px;-webkit-overflow-scrolling:touch}
+  #fallback figure{flex:0 0 auto;scroll-snap-align:center;text-align:center}
+  #fallback img{display:block;height:min(62vh,560px);width:auto;border-radius:22px;box-shadow:0 12px 36px rgba(20,40,30,.18);background:#fff}
+  #fallback figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+  #fallback ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+  #fallback li{counter-increment:s;padding:16px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.5;color:var(--muted)}
+  #fallback li b{display:block;color:var(--ink);font-size:18px;font-weight:680;letter-spacing:-.01em;margin-bottom:3px}
+  #fallback li b:before{content:counter(s) ". ";color:var(--green)}
+  body.nowebgl #fallback{display:block} body.nowebgl #track,body.nowebgl .tx,body.nowebgl #bar,body.nowebgl .hint,body.nowebgl #labels,body.nowebgl #rail,body.nowebgl #top nav .jump{display:none !important}
+  body.nowebgl{user-select:auto;-webkit-user-select:auto} html:has(body.nowebgl){scroll-snap-type:none}
+  @media (max-width:1560px){ .hint{display:none} }
+  @media (max-width:1100px){ :root{--pad:28px;--col:min(400px,38vw)} }
+  @media (max-width:760px){
+    :root{--top:46px;--pad:20px}
+    #top{padding-right:calc(8px + var(--sar))} .brand{font-size:14px} .brand i{width:20px;height:20px;border-radius:6px} .brand i:before{width:6px;height:13px}
+    #top nav{gap:0} #top nav button{padding:0 10px;font-size:13px;height:36px;line-height:36px} #top nav .l{display:none} #top nav .s{display:inline}
+    .tx{top:calc(var(--top) + var(--sat) + 16px);left:calc(20px + var(--sal));right:calc(20px + var(--sar));width:auto}
+    .tx h1{font-size:clamp(28px,8.4vw,36px);line-height:1.06}
+    .tx h1+p{font-size:15px;margin-top:10px;line-height:1.42}
+    .tx .k{font-size:11px} .tx h2{font-size:clamp(22px,6.4vw,27px);margin-top:8px}
+    .tx p{font-size:14.5px;line-height:1.42;margin-top:7px}
+    .cta{margin-top:14px;gap:8px} .cta button{height:42px;line-height:42px;padding:0 16px;font-size:14px;border-radius:21px}
+    .ill{margin-top:8px;font-size:11px}
+    .credit{margin-top:8px;padding-top:0;border-top:0;font-size:11.5px;line-height:1.45}
+    .tx.app .xs{display:none} .tx.app .cta{margin-top:10px} .tx.app .cta button{height:38px;line-height:38px} .tx.app .credit{font-size:11px;line-height:1.4}
+    #rail{display:none}
+    #bar{bottom:calc(10px + var(--sab));padding:4px} #bar button{height:38px;line-height:38px;padding:0 13px;font-size:13px} #bar .bk{width:38px;padding:0}
+    #toast{bottom:calc(64px + var(--sab));font-size:13px}
+    .lb{font-size:11.5px} .lb.c{height:24px;padding:0 9px 0 7px} .lb.n{font-size:12px} .lb.n.big{font-size:14.5px} .lb.d{height:30px;font-size:12.5px} .lb.ax{font-size:11px} .lb.t{font-size:11px}
+  }
+  @media (max-width:380px){ .tx p{font-size:13.5px} .tx h1+p{font-size:14px} .cta button{padding:0 13px;font-size:13.5px} }
+  @media (max-height:500px){
+    :root{--top:40px;--pad:20px;--col:39vw}
+    #top nav button{height:30px;line-height:30px;font-size:12.5px}
+    .tx{top:50%;left:calc(20px + var(--sal));right:auto;width:var(--col)}
+    .tx h1{font-size:25px} .tx h1+p{font-size:13px;margin-top:8px;line-height:1.4} .tx .k{font-size:10.5px}
+    .tx h2{font-size:20px;margin-top:6px} .tx p{font-size:12.5px;line-height:1.4;margin-top:6px}
+    .cta{margin-top:10px} .cta button{height:36px;line-height:36px;font-size:13px;padding:0 14px}
+    .ill{margin-top:8px;font-size:10.5px} .credit{margin-top:6px;padding-top:0;border-top:0;font-size:10.5px;line-height:1.4}
+    #rail{display:none} #bar{bottom:calc(6px + var(--sab));left:auto;right:calc(8px + var(--sar));transform:none;max-width:56vw;padding:3px} #bar button{height:32px;line-height:32px;padding:0 11px;font-size:12px} #bar .bk{width:32px;padding:0}
+    #toast{bottom:calc(46px + var(--sab))}
+    .lb.ex,.lb.d em{display:none} .lb.n{font-size:10.5px} .lb.n.big{font-size:12px} .lb.d{height:26px;padding:0 12px 0 4px;font-size:12px} .lb.c{height:21px;font-size:10.5px}
+    #try{justify-content:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-snap-type:y mandatory} *{transition-duration:.01s !important;animation-duration:.01s !important} #loader i{animation:none} }
+</style>
+</head>
+<body>
+<div id="top">
+  <button class="brand" id="home" aria-label="GrainTrust-BD, back to the top"><i></i><span>Grain<em>Trust</em>-BD</span></button>
+  <nav aria-label="Sections">
+    <button class="jump" id="navStory"><span class="l">How it works</span><span class="s">Story</span></button>
+    <button class="jump" id="navApp"><span class="l">The app</span><span class="s">App</span></button>
+    <button id="aboutBtn" aria-haspopup="dialog">About</button>
+  </nav>
+  <div id="prog"></div>
+</div>
+<div id="texts"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="bar" role="toolbar" aria-label="App screens"></div>
+<div id="rail" aria-label="Page progress"></div>
+<div class="hint" id="hint">The phone works: click any control on it<br>Drag sideways to turn it</div>
+<main id="track" aria-hidden="true"></main>
+<div id="try" role="dialog" aria-modal="true" aria-label="Try the app prototype">
+  <div class="tb" id="tryTb"><button id="tryBack" aria-label="Back to the previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span>Illustrative prototype</span><button id="tryClose" aria-label="Close the app prototype">Close<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ph" id="tryPh"><div id="hsb"></div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="abt"><div class="pn">
+  <div class="bk">Capstone project proposal</div>
+  <h2 id="abt">GrainTrust-BD</h2>
+  <div class="sub">An Explainable Open-Set Deep Learning Framework for Rice Variety Authentication and Adulteration Estimation</div>
+  <dl>
+    <div><dt>Team</dt><dd><b>Sarna Dey</b> <span>(lead)</span><br><b>Soumadri</b><br><b>Faiyaz</b></dd></div>
+    <div><dt>Supervisor</dt><dd><b>Md. Ziaur Rahman</b><br><span>Assistant Professor</span></dd></div>
+    <div><dt>Department</dt><dd>Computer Science and Engineering, BAIUST</dd></div>
+  </dl>
+  <p class="fine">This page is a design prototype of a proposed study. The tray is a 3D model, the app screens are mock-ups, and every count, share, interval, score and hash shown is an illustrative example, not a measured result. 3D rendering uses three.js r187 (MIT licence).</p>
+  <button class="cl" id="aboutClose">Close</button>
+</div></div>
+<div id="loader" aria-live="polite"><i></i><span>Loading…</span></div>
+<div id="fallback"></div>
+<script type="application/json" id="screens-data">__SCREENS_JSON__</script>
+<script type="application/json" id="story-data">
+{"hero":{"t":"Is this rice what the label says?","p":"GrainTrust-BD is a proposed phone app that checks a tray of milled rice against the variety on its label, and reports how sure it is."},
+"steps":[
+{"n":"Photograph","t":"One photo of one tray","p":"About 500 grains are spread on a tray and photographed with a phone on a stand. The app checks scale, level, light and spacing before the shutter."},
+{"n":"Sort","t":"Every grain is sorted","p":"The model outlines each grain and assigns it to one of four trained varieties or to foreign matter. Most of this tray matches the label, BRRI dhan50. Broken kernels are set aside and not scored."},
+{"n":"Reject","t":"Unknown rice is rejected","p":"A grain whose max-logit score falls below the model's frozen rejection level is set aside as unfamiliar. The app does not guess a name for it, and too many of them trigger a notice."},
+{"n":"Estimate","t":"A share with honest bounds","p":"The share that is not the claimed variety is estimated and bounded. Lower bound above 7%: flag. Upper bound below 7%: within limit, meaning no known adulterant above 7%. Every other case, including a bound exactly at 7%: refer to a lab."},
+{"n":"Explain","t":"Explanations must pass checks","p":"Tap a grain to see its measurements. Grad-CAM heat maps come from the reference model on the lab laptop and are shown only if they passed three sanity checks; the phone shows none offline."},
+{"n":"Seal","t":"Sealed in the evidence log","p":"Each photo, model file, plan and prediction carries the SHA-256 hash of the record before it. The supervisor countersigns the chain head. It is not a blockchain."}],
+"app":{"t":"One app, eight screens","p":"Designed to run offline with an on-device model (MobileNetV4, INT8), checked against the reference model (ConvNeXt V2) on the lab laptop.<span class=\"xs\"> Every control on the phone works: click one.</span>"},
+"ill":"Design prototype · every number is illustrative",
+"credit":"<b>GrainTrust-BD</b> · capstone proposal by <b>Sarna Dey</b>, <b>Soumadri</b> and <b>Faiyaz</b> · supervised by <b>Md. Ziaur Rahman</b>, Assistant Professor · Department of CSE, BAIUST"}
+</script>
+
+<script type="text/plain" id="src-app">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const DATA = JSON.parse(document.getElementById('screens-data').textContent);
+const STORY = JSON.parse(document.getElementById('story-data').textContent);
+const SCREENS = DATA.screens;
+const QS = new URLSearchParams(location.search);
+const MOBILE = matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) < 768;
+const LITE = QS.has('lite') || MOBILE || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+const rmq = matchMedia('(prefers-reduced-motion: reduce)'); let RM = QS.has('still') || rmq.matches;
+rmq.addEventListener && rmq.addEventListener('change', e => { RM = e.matches; });
+const $ = id => document.getElementById(id);
+const NS = STORY.steps.length, LAST = NS + 1;      // timeline: 0 hero · 1..6 story · 7 the app
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { window.__fallback && window.__fallback(e); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.domElement.id = 'gl';
+renderer.domElement.setAttribute('aria-label', '3D scene: the GrainTrust app on a phone, and a tray of rice that is photographed, sorted, estimated and sealed');
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const ENVI = 0.3;   // matte props take less of the bright studio environment, so their colours stay true
+
+const camera = new THREE.PerspectiveCamera(24, innerWidth / innerHeight, 2, 240);
+camera.position.set(0, 1.2, 36);
+const controls = new OrbitControls(camera, renderer.domElement);
+renderer.domElement.style.touchAction = 'pan-y';        // a vertical swipe scrolls the page; a sideways drag turns the scene
+controls.enableDamping = true; controls.dampingFactor = 0.06;
+controls.enableZoom = false; controls.enablePan = false;   // the wheel and pinch belong to the page
+// keep the scene facing the viewer: turning is limited to about ±50°, and the view eases back when idle
+controls.minAzimuthAngle = -0.9; controls.maxAzimuthAngle = 0.9;
+let idle = 0; controls.addEventListener('start', () => { idle = -1; }); controls.addEventListener('end', () => { idle = 0; });
+controls.minPolarAngle = Math.PI * 0.24; controls.maxPolarAngle = Math.PI * 0.58;
+controls.target.set(0, 0.6, 0);
+
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const eout = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const back = x => { if (x <= 0) return 0; if (x >= 1) return 1; const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const cl = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+const win = (x, a, b, c, d) => Math.min(cl(x, a, b), 1 - cl(x, c, d));   // rises a→b, holds, falls c→d
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// ---------- phone (1 unit = 1 cm; screen matches 1170x2532 renders) ----------
+const SW = 7.0, SH = SW * 2532 / 1170, BW = SW + 0.30, BH = SH + 0.30, BD = 0.80, R = 1.0;
+const phone = new THREE.Group(); scene.add(phone);
+
+function roundedShape(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+}
+const bodyGeo = new THREE.ExtrudeGeometry(roundedShape(BW - 0.44, BH - 0.44, R - 0.22),
+  { depth: BD - 0.44, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.22, bevelSegments: LITE ? 6 : 10, curveSegments: LITE ? 24 : 48 });
+bodyGeo.translate(0, 0, -(BD - 0.44) / 2);
+const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x59605c, metalness: 1, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.18 });
+const body = new THREE.Mesh(bodyGeo, frameMat); body.castShadow = true; phone.add(body);
+
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x050605, metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 });
+const face = new THREE.Mesh(new THREE.ShapeGeometry(roundedShape(BW - 0.06, BH - 0.06, R - 0.03), 48), glassMat);
+face.position.z = BD / 2 + 0.004; phone.add(face);
+const backP = face.clone(); backP.material = new THREE.MeshPhysicalMaterial({ color: 0x1c2420, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08 });
+backP.rotation.y = Math.PI; backP.position.z = -BD / 2 - 0.002; phone.add(backP);
+
+// screen: unlit and not tone-mapped, so UI colours stay exact
+const scrGeo = new THREE.ShapeGeometry(roundedShape(SW, SH, R - 0.15), 64);
+{ const uv = scrGeo.attributes.uv, pos = scrGeo.attributes.position;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + SW / 2) / SW, (pos.getY(i) + SH / 2) / SH); }
+
+let shown = false;
+const reveal = () => { if (shown) return; shown = true; requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready'))); };
+setTimeout(reveal, 6000);   // never leave the page blank
+const ANISO = Math.min(renderer.capabilities.getMaxAnisotropy(), LITE ? 4 : 16);
+const texLoader = new THREE.TextureLoader();
+
+// ---------- the app on the phone: a working prototype ----------
+// One 2D canvas is painted from the screen renders and is both the texture of the 3D phone and the picture in the flat "Try the app" view.
+// Every control is a hotspot measured from the screen's own HTML (hotspots.json), so the rectangles match the renders exactly.
+const GD = DATA.tray, HS = DATA.hotspots, KEYS = SCREENS.map(s => s.key), IX = k => KEYS.indexOf(k);
+const FIRST = Math.max(0, IX('02_capture')), START = Math.max(0, IX('04_result')), GI = IX('05_grainmap'), AI = IX('03_analysing');
+const CW = LITE ? 780 : 1170, CH = Math.round(CW * 844 / 390), SC = CW / 390;
+const ui = document.createElement('canvas'); ui.width = CW; ui.height = CH; const g2 = ui.getContext('2d');
+const scrTex = new THREE.CanvasTexture(ui); scrTex.colorSpace = THREE.SRGBColorSpace; scrTex.anisotropy = ANISO;
+let dirty = true;
+function loadImg(src, cb) { const im = new Image(); im.onload = () => { im.ok = true; dirty = true; cb && cb(); }; im.onerror = () => cb && cb(); im.src = src; return im; }
+const IM = SCREENS.map((s, i) => loadImg(s.src, i === START ? reveal : undefined)), BARE = loadImg(DATA.bare), TRAYIM = loadImg(DATA.trayimg);
+if (!SCREENS.length) reveal();
+const byId = new Map(GD.grains.map(g => [g[0], g]));
+let cur = START, hist = [], tr = null, press = null, pulse = null, selG = GD.sel, morph = 0, flat = false, autoT = 0, hinted = false;
+try { hinted = sessionStorage.getItem('gt-hint') === '1'; } catch (e) {}
+const FF = 'system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif', INK = '#1E2328', MUT = '#5F6B74';
+const DOT = { c: '#3C8D5A', o: '#3F6FB5', f: '#2A2A2A', u: '#D2443B', b: '#fff' };
+const GNAME = { c: 'Claimed variety', o: 'Other trained variety', f: 'Foreign matter', u: 'Unfamiliar grain', b: 'Broken kernel' };
+const SHIELD = new Path2D('M12 3l7 2.8v5.4c0 4.5-2.9 8-7 9.8-4.1-1.8-7-5.3-7-9.8V5.8zM8.8 12.2l2.3 2.3 4.2-4.4');
+const EYEOFF = new Path2D('M4 4l16 16M9.9 5.8A9.6 9.6 0 0 1 12 5.5c5 0 8.5 4.3 9.5 6.500a12.5 12.5 0 0 1-2.7 3.6M6.3 7.7A12.3 12.3 0 0 0 2.5 12c1 2.2 4.5 6.5 9.5 6.5a9.3 9.3 0 0 0 3.8-.8M9.9 10a3 3 0 0 0 4.1 4.2');
+const rrp = (x, y, w, h, r) => { g2.beginPath(); if (g2.roundRect) g2.roundRect(x, y, w, h, r); else g2.rect(x, y, w, h); };
+const txt2 = (s, x, y, font, col, al) => { g2.font = font + ' ' + FF; g2.fillStyle = col; g2.textAlign = al || 'left'; g2.textBaseline = 'middle'; g2.fillText(s, x, y); };
+const grnd = (id, k) => ((id * 2654435761 + k * 40503) % 1000) / 1000;          // same illustrative values as the grain-map screen
+// the card of the selected grain, drawn over the bare grain-map render (positions measured from the screen's HTML)
+function drawCard() {
+  const g = byId.get(selG), C = DATA.card, T = (HS[KEYS[GI]].find(h => h.grains) || {}).r; if (!g || !C || !T) return;
+  const [id, x, y, a, L, W, p, cls, Lmm, Wmm] = g, wh = p === 'u' || p === 'f' || p === 'b', my = r => r[1] + r[3] / 2, rx = r => r[0] + r[2];
+  g2.save(); g2.scale(SC, SC);
+  const k = (T[2] + 9) / GD.w, cx = T[0] - 4.5 + x * k, cy = T[1] - 6 + y * k, rr = (L / 2 + 26) * k;
+  g2.save(); rrp(T[0], T[1], T[2], T[3], 22); g2.clip(); g2.beginPath(); g2.arc(cx, cy, rr, 0, 7);
+  g2.strokeStyle = 'rgba(0,0,0,.55)'; g2.lineWidth = 4.5; g2.stroke(); g2.strokeStyle = '#fff'; g2.lineWidth = 2.2; g2.stroke(); g2.restore();
+  const d = C.sdot; if (p === 'b') { g2.beginPath(); g2.arc(d[0] + 5, d[1] + 5, 5, 0, 7); g2.fillStyle = '#9aa3a0'; g2.fill(); g2.beginPath(); g2.arc(d[0] + 5, d[1] + 5, 3.5, 0, 7); g2.fillStyle = '#fff'; g2.fill(); } else if (p === 'f') { g2.beginPath(); g2.arc(d[0] + 5, d[1] + 5, 7.5, 0, 7); g2.fillStyle = '#9aa3a0'; g2.fill(); g2.beginPath(); g2.arc(d[0] + 5, d[1] + 5, 6.5, 0, 7); g2.fillStyle = '#fff'; g2.fill(); }
+  if (p !== 'b') { g2.beginPath(); g2.arc(d[0] + 5, d[1] + 5, 5, 0, 7); g2.fillStyle = DOT[p]; g2.fill(); }
+  txt2(GNAME[p], C.scls[0], my(C.scls), '670 17px', INK); txt2('Grain ' + id + ' of ' + GD.grains.length, rx(C.sid), my(C.sid), '560 12.5px', MUT, 'right');
+  const ts = TRAYIM.ok ? TRAYIM.naturalWidth / GD.w : 0, s = 86 / 124;
+  for (const key of ['crop', 'cam']) { const b = C[key]; g2.save(); rrp(b[0], b[1], 86, 86, 16); g2.clip(); g2.fillStyle = '#111'; g2.fillRect(b[0], b[1], 86, 86);
+    if (ts) g2.drawImage(TRAYIM, (x - 62) * ts, (y - 62) * ts, 124 * ts, 124 * ts, b[0], b[1], 86, 86);
+    if (key === 'cam') {
+      if (wh) { g2.fillStyle = 'rgba(24,28,26,.86)'; g2.fillRect(b[0], b[1], 86, 86); g2.strokeStyle = 'rgba(70,78,74,.9)'; g2.lineWidth = 5;
+        for (let i = -86; i < 172; i += 14) { g2.beginPath(); g2.moveTo(b[0] + i, b[1] + 86); g2.lineTo(b[0] + i + 86, b[1]); g2.stroke(); }
+        g2.translate(b[0] + 32, b[1] + 32); g2.scale(22 / 24, 22 / 24); g2.strokeStyle = '#fff'; g2.lineWidth = 1.8; g2.lineCap = g2.lineJoin = 'round'; g2.stroke(EYEOFF); }
+      else { g2.fillStyle = 'rgba(24,36,150,.42)'; g2.fillRect(b[0], b[1], 86, 86);
+        const hw = L * s * 1.25, hh = Math.max(W * s * 2.6, 22), off = (grnd(id, 1) - 0.5) * 0.4 * hw;
+        g2.translate(b[0] + 43, b[1] + 43); g2.rotate(a * Math.PI / 180); g2.beginPath(); g2.ellipse(0, 0, hw / 2, hh / 2, 0, 0, 7); g2.clip();
+        g2.translate(off, 0); g2.scale(hw * 0.52, hh * 0.6); const gr = g2.createRadialGradient(0, 0, 0, 0, 0, 1);
+        gr.addColorStop(0, 'rgba(226,30,22,.95)'); gr.addColorStop(0.22, 'rgba(246,120,20,.92)'); gr.addColorStop(0.42, 'rgba(250,214,40,.86)');
+        gr.addColorStop(0.6, 'rgba(120,220,90,.7)'); gr.addColorStop(0.78, 'rgba(40,190,220,.5)'); gr.addColorStop(1, 'rgba(40,120,230,0)');
+        g2.globalAlpha = 0.9; g2.fillStyle = gr; g2.fillRect(-3, -3, 6, 6); } }
+    g2.restore(); }
+  txt2(wh ? 'Withheld' : 'Grad-CAM', C.camlab[0] + C.camlab[2] / 2, my(C.camlab), '540 11px', MUT, 'center');
+  txt2(p === 'b' ? 'Status' : p === 'f' ? 'Detected as' : 'Looks like', C.k1[0], my(C.k1), '400 12.5px', MUT);
+  const R = rx(C.v4), v = (s2, r) => txt2(s2, R, my(r), '640 13.5px', INK, 'right');
+  v(p === 'b' ? 'Set aside' : p === 'c' ? 'BRRI dhan50' : p === 'o' ? 'BRRI dhan28' : p === 'f' ? 'Not rice' : 'None', C.v1);
+  v(p === 'u' || p === 'b' ? '—' : (0.88 + grnd(id, 2) * 0.11).toFixed(2), C.v2);
+  v(p === 'b' ? '—' : p === 'u' ? 'pct ' + (1 + Math.floor(grnd(id, 3) * 4)) + ' · below' : 'pct ' + (8 + Math.floor(grnd(id, 3) * 88)) + ' · above', C.v3);
+  v(Lmm.toFixed(1) + ' × ' + Wmm.toFixed(1) + ' mm', C.v4);
+  const V = C.ver; rrp(V[0], V[1], V[2], V[3], 12); g2.fillStyle = wh ? '#EEF1EF' : '#EAF3ED'; g2.fill();
+  g2.save(); g2.translate(V[0] + 12, V[1] + (V[3] - 17) / 2); g2.scale(17 / 24, 17 / 24); g2.strokeStyle = wh ? MUT : '#125830'; g2.lineWidth = 2; g2.lineCap = g2.lineJoin = 'round'; g2.stroke(SHIELD); g2.restore();
+  const b1 = p === 'b' ? 'Not scored' : wh ? 'Heat map withheld' : 'Lab-laptop heat map', b2 = p === 'b' ? ' · broken kernels are set aside' : wh ? ' · no trained variety to explain' : ' · passed its 3 checks';
+  txt2(b1, C.vtxt[0], my(V), '660 12.5px', wh ? INK : '#125830'); const bw = g2.measureText(b1).width; txt2(b2, C.vtxt[0] + bw, my(V), '400 12.5px', wh ? MUT : '#3E6B50');
+  g2.restore();
+}
+function drawScreen(i, dx, now) {
+  g2.save(); g2.translate(Math.round(dx), 0);
+  if (i === GI && selG !== GD.sel && BARE.ok) { g2.drawImage(BARE, 0, 0, CW, CH); drawCard(); }
+  else if (IM[i] && IM[i].ok) g2.drawImage(IM[i], 0, 0, CW, CH); else { g2.fillStyle = '#F4F6F3'; g2.fillRect(0, 0, CW, CH); }
+  if (press && press.s === i) { const u = (now - press.t0) / 420; if (u >= 1) press = null; else { const r = press.r;      // press highlight on the tapped control
+    g2.fillStyle = 'rgba(12,40,26,' + (0.17 * (1 - u * u)).toFixed(3) + ')'; rrp(r[0] * SC, r[1] * SC, r[2] * SC, r[3] * SC, press.br * SC); g2.fill(); } }
+  if (pulse && pulse.s === i) { const u = (now - pulse.t0) / pulse.d; if (u >= 1) pulse = null; else { const a = Math.pow(Math.sin(Math.PI * u * pulse.n), 2);   // which controls are live
+    g2.lineWidth = 2.4 * SC; g2.strokeStyle = 'rgba(217,162,27,' + (0.95 * a).toFixed(3) + ')'; g2.fillStyle = 'rgba(217,162,27,' + (0.13 * a).toFixed(3) + ')';
+    for (const h of HS[KEYS[i]] || []) { const r = h.r; rrp((r[0] + 1.5) * SC, (r[1] + 1.5) * SC, (r[2] - 3) * SC, (r[3] - 3) * SC, Math.max(4, h.br - 1.5) * SC); g2.fill(); g2.stroke(); } } }
+  g2.restore();
+}
+function paint(now) {
+  if (tr) { const u = Math.min(1, (now - tr.t0) / (RM ? 1 : 320)), e = 1 - Math.pow(1 - u, 3), A = tr.dir > 0 ? tr.from : tr.to, B = tr.dir > 0 ? tr.to : tr.from, x = tr.dir > 0 ? 1 - e : e;
+    drawScreen(A, -(1 - x) * CW * 0.28, now); g2.fillStyle = 'rgba(0,0,0,' + (0.16 * (1 - x)).toFixed(3) + ')'; g2.fillRect(0, 0, CW, CH);   // native push: the new screen slides over the old
+    const gr = g2.createLinearGradient(x * CW - 26 * SC, 0, x * CW, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.16)'); g2.fillStyle = gr; g2.fillRect(x * CW - 26 * SC, 0, 26 * SC, CH);
+    drawScreen(B, x * CW, now); if (u >= 1) tr = null; }
+  else drawScreen(cur, 0, now);
+  if (morph > 0.002 && !flat && IM[FIRST].ok) { const x = Math.round((1 - morph) * CW);      // the camera view slides over as the phone settles on the stand
+    g2.fillStyle = 'rgba(0,0,0,' + (0.3 * morph).toFixed(3) + ')'; g2.fillRect(0, 0, x, CH); g2.drawImage(IM[FIRST], x, 0, CW, CH); }
+  scrTex.needsUpdate = true; dirty = !!(tr || press || pulse);
+}
+const toastEl = $('toast'); let toastT = 0;
+function toast(msg, proto) { toastEl.innerHTML = (proto ? '<b>Prototype only.</b> In the real app this would ' : '') + msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), proto ? 3600 : 3000); }
+function hint(d, n) { pulse = { s: cur, t0: performance.now(), d, n }; dirty = true; }
+function show(i, dir, keep) {            // dir 1: push forward, -1: back
+  if (i < 0 || i === cur) return; if (dir > 0 && !keep) hist.push(cur); if (hist.length > 40) hist.shift();
+  tr = { from: cur, to: i, dir, t0: performance.now() }; cur = i; toastEl.classList.remove('on'); pulse = null; dirty = true; scrKey = '';
+  autoT = i === AI ? performance.now() + 2600 : 0;     // the analysing screen moves on by itself, as the real one would
+  mark(true); hsButtons();
+}
+function goBack(fb) { let to = hist.length ? hist.pop() : IX(fb || '01_home'); if (to === cur || to < 0) to = 0; if (to === cur) return toast('This is the first screen.'); show(to, -1); }
+const GCY = [...new Set(['u', 'f', 'o', 'c'].map(k => (GD.grains.find(g => g[6] === k) || [GD.sel])[0]).concat(GD.sel))]; let gcy = 0;
+function pickGrain(pt) {
+  if (!pt) { selG = GCY[gcy++ % GCY.length]; }      // keyboard: step through one grain of each kind
+  else { const T = HS[KEYS[GI]].find(h => h.grains).r, k = (T[2] + 9) / GD.w, ix = (pt.x - (T[0] - 4.5)) / k, iy = (pt.y - (T[1] - 6)) / k; let best = null, bd = 85 * 85;
+    for (const g of GD.grains) { const d = (g[1] - ix) ** 2 + (g[2] - iy) ** 2; if (d < bd) { bd = d; best = g; } }
+    if (!best) return toast('Tap a grain to see its card.'); selG = best[0]; }
+  const g = byId.get(selG); dirty = true; toastEl.classList.remove('on');
+  const live = $('hsLive'); if (live) live.textContent = 'Grain ' + selG + ': ' + GNAME[g[6]] + ', ' + (g[6] === 'b' ? 'set aside, not scored' : g[6] === 'u' || g[6] === 'f' ? 'heat map withheld' : 'heat map from the lab laptop');
+}
+function act(h, pt) {
+  const now = performance.now(); if (tr && now - tr.t0 < 300) return;
+  if (h.grains) return pickGrain(pt);
+  press = { s: cur, r: h.r, br: h.br, t0: now }; dirty = true;
+  if (h.back !== undefined) return goBack(h.back);
+  if (h.go) return show(IX(h.go), 1);
+  if (h.toast) return toast(h.toast, true);
+  if (h.info) return toast(h.info);
+  toast(h.l.split(',')[0] + ' is already selected.');
+}
+function hitAt(x, y) { let best = null; for (const h of HS[KEYS[cur]] || []) { const r = h.r; if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3] && (!best || r[2] * r[3] < best.r[2] * best.r[3])) best = h; } return best; }
+function tapAt(x, y) { const h = hitAt(x, y); if (h) act(h, { x, y }); else hint(1100, 1); }      // a tap on nothing shows what can be tapped
+
+// ---------- "Try the app": the same canvas, flat and full size, with a real button over every control ----------
+const tryEl = $('try'), tryPh = $('tryPh'), hsb = $('hsb'); let tryFrom = null;
+function hsButtons() {
+  if (!flat) return; hsb.textContent = '';
+  for (const h of HS[KEYS[cur]] || []) { const b = document.createElement('button'), r = h.r; b.setAttribute('aria-label', h.l);
+    b.style.cssText = 'left:' + r[0] / 3.9 + '%;top:' + r[1] / 8.44 + '%;width:' + r[2] / 3.9 + '%;height:' + r[3] / 8.44 + '%';
+    b.onclick = ev => { ev.stopPropagation(); const q = tryPh.getBoundingClientRect(); act(h, ev.detail ? { x: (ev.clientX - q.left) / q.width * 390, y: (ev.clientY - q.top) / q.height * 844 } : null); };
+    hsb.appendChild(b); }
+  const live = document.createElement('span'); live.id = 'hsLive'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'; live.textContent = 'Screen: ' + SCREENS[cur].label; hsb.appendChild(live);
+  $('tryBack').disabled = !hist.length && cur === 0;
+}
+function trySize() { if (!flat) return; const W = innerWidth, H = innerHeight, tb = $('tryTb');
+  let h = Math.min(844, H - 92, (W - 22) * 844 / 390); if (H < 560) h = Math.min(844, (Math.min(W - 40, 390)) * 844 / 390);   // short windows: full width, the view scrolls
+  const w = h * 390 / 844; tryPh.style.width = w + 'px'; tryPh.style.height = h + 'px'; tryPh.style.borderRadius = (w * 0.115) + 'px'; tb.style.width = Math.max(w, Math.min(W - 16, 330)) + 'px'; }
+function tryOpen() { if (flat) return; flat = true; tryFrom = document.activeElement; tryPh.insertBefore(ui, hsb); tryEl.classList.add('on'); document.documentElement.classList.add('lock');
+  trySize(); hsButtons(); dirty = true; $('tryClose').focus(); if (!hinted) setTimeout(firstHint, 500); }
+function tryClose() { if (!flat) return; flat = false; tryEl.classList.remove('on'); document.documentElement.classList.remove('lock'); ui.remove(); hsb.textContent = ''; dirty = true; tryFrom && tryFrom.focus && tryFrom.focus(); }
+function firstHint() { if (hinted) return; hinted = true; try { sessionStorage.setItem('gt-hint', '1'); } catch (e) {} hint(2600, 2); }
+$('tryClose').onclick = tryClose; $('tryBack').onclick = () => goBack();
+tryPh.addEventListener('click', ev => { if (ev.target === ui || ev.target === hsb) { const q = tryPh.getBoundingClientRect(); tapAt((ev.clientX - q.left) / q.width * 390, (ev.clientY - q.top) / q.height * 844); } });
+tryEl.addEventListener('click', ev => { if (ev.target === tryEl) tryClose(); });
+{ let t0 = null;                                  // swipe down to close
+  tryEl.addEventListener('touchstart', ev => { t0 = ev.touches.length === 1 && tryEl.scrollTop <= 0 ? [ev.touches[0].clientX, ev.touches[0].clientY] : null; }, { passive: true });
+  tryEl.addEventListener('touchmove', ev => { if (!t0) return; const dy = ev.touches[0].clientY - t0[1]; tryPh.style.transition = 'none'; tryPh.style.transform = dy > 12 ? 'translateY(' + (dy - 12) * 0.55 + 'px)' : ''; }, { passive: true });
+  tryEl.addEventListener('touchend', ev => { if (!t0) return; const dx = ev.changedTouches[0].clientX - t0[0], dy = ev.changedTouches[0].clientY - t0[1]; t0 = null;
+    tryPh.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)'; tryPh.style.transform = ''; if (dy > 110 && dy > Math.abs(dx) * 2) tryClose(); }, { passive: true });
+  tryEl.addEventListener('keydown', ev => { if (ev.key !== 'Tab') return; const f = [...tryEl.querySelectorAll('button:not([disabled])')]; if (!f.length) return;      // keep the tab order inside the dialog
+    if (ev.shiftKey && document.activeElement === f[0]) { f[f.length - 1].focus(); ev.preventDefault(); } else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { f[0].focus(); ev.preventDefault(); } }); }
+
+// screen: unlit and not tone-mapped, so UI colours stay exact
+const scrMatA = new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false });
+const scrA = new THREE.Mesh(scrGeo, scrMatA); scrA.position.z = BD / 2 + 0.03; scrA.renderOrder = 1; phone.add(scrA);
+// faint glass reflection over the screen
+const sheen = new THREE.Mesh(scrGeo, new THREE.MeshPhysicalMaterial({ color: 0x000000, transparent: true, opacity: 0.12,
+  roughness: 0.04, metalness: 0, clearcoat: 1, transmission: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+sheen.position.z = BD / 2 + 0.07; sheen.renderOrder = 3; phone.add(sheen);
+// punch-hole camera
+const hole = new THREE.Mesh(new THREE.CircleGeometry(0.16, 40), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+hole.position.set(0, SH / 2 - 0.42, BD / 2 + 0.09); hole.renderOrder = 4; phone.add(hole);
+// side buttons
+for (const [y, l] of [[3.2, 1.6], [0.9, 1.0]]) {
+  const b = new THREE.Mesh(new RoundedBoxGeometry(0.14, l, 0.32, 3, 0.05), frameMat);
+  b.position.set(BW / 2 + 0.04, y, 0); phone.add(b);
+}
+// rear camera island
+const island = new THREE.Mesh(new RoundedBoxGeometry(2.6, 2.6, 0.18, 4, 0.5), new THREE.MeshPhysicalMaterial({ color: 0x232a26, roughness: 0.3, clearcoat: 1 }));
+island.position.set(-BW / 2 + 1.9, BH / 2 - 1.9, -BD / 2 - 0.08); phone.add(island);
+for (const [dx, dy] of [[-0.55, 0.55], [0.55, 0.55], [-0.55, -0.55]]) {
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 48), new THREE.MeshPhysicalMaterial({ color: 0x020302, roughness: 0.02, clearcoat: 1, metalness: 0.2 }));
+  lens.rotation.x = Math.PI / 2; lens.position.set(island.position.x + dx, island.position.y + dy, -BD / 2 - 0.2); phone.add(lens);
+}
+
+
+// ---------- floor, lights ----------
+const floorY = -SH / 2 - 2.2;
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.ShadowMaterial({ opacity: 0.2 }));
+shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = floorY; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
+const key = new THREE.DirectionalLight(0xfff4e6, 1.9); key.position.set(-6, 36, 9); key.castShadow = true;
+const SM = LITE ? 1024 : 2048;
+key.shadow.mapSize.set(SM, SM); key.shadow.radius = 3; key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
+Object.assign(key.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 90 }); scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcdd6ce, 0.55));
+const rim = new THREE.DirectionalLight(0xdcecff, 1.0); rim.position.set(12, 12, -14); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xfff0dc, 0.35); fill.position.set(14, 8, 16); scene.add(fill);
+
+// ---------- tray (the same tray as on the app's grain map), scale card, copy stand ----------
+const TS = 0.885;                                              // scene units per real centimetre
+const TW = GD.w / GD.ppc * TS, TD = GD.h / GD.ppc * TS, TZ = -1.2, trayTop = floorY + 0.42;
+const tray = new THREE.Group(); tray.position.set(0, floorY, TZ); scene.add(tray);
+{ const metal = new THREE.MeshPhysicalMaterial({ color: 0x24282a, roughness: 0.38, metalness: 0.85, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.7 });
+  const felt = new THREE.MeshStandardMaterial({ color: 0x0a0b0b, roughness: 1, envMapIntensity: 0.12 });
+  const OW = TW + 1.5, OD = TD + 1.5;
+  const base = new THREE.Mesh(new THREE.ExtrudeGeometry(roundedShape(OW, OD, 0.9), { depth: 0.3, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 20 }), metal);
+  base.rotation.x = -Math.PI / 2; base.position.y = 0.06; base.castShadow = true; base.receiveShadow = true; tray.add(base);
+  const ring = roundedShape(OW, OD, 0.9); ring.holes.push(roundedShape(TW + 0.3, TD + 0.3, 0.45));
+  const rimM = new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: LITE ? 3 : 5, curveSegments: 20 }), metal);
+  rimM.rotation.x = -Math.PI / 2; rimM.position.y = 0.4; rimM.castShadow = true; rimM.receiveShadow = true; tray.add(rimM);
+  const bed = new THREE.Mesh(new THREE.ShapeGeometry(roundedShape(TW + 0.32, TD + 0.32, 0.45), 16), felt); bed.rotation.x = -Math.PI / 2; bed.position.y = 0.425; bed.receiveShadow = true; tray.add(bed);
+  const mt = texLoader.load(DATA.marker); mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = ANISO;
+  const CS = 3.0 * TS, card = new THREE.Mesh(new THREE.PlaneGeometry(CS, CS), new THREE.MeshStandardMaterial({ map: mt, roughness: 0.9, envMapIntensity: ENVI }));
+  card.rotation.x = -Math.PI / 2; card.position.set(-TW / 2 + 2.27 * TS, 0.44, -TD / 2 + 2.5 * TS); card.receiveShadow = true; tray.add(card);
+}
+const flash = new THREE.Mesh(new THREE.PlaneGeometry(TW, TD), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+flash.rotation.x = -Math.PI / 2; flash.position.set(0, trayTop + 0.5, TZ); flash.renderOrder = 6; flash.visible = false; scene.add(flash);
+// capture pose: the phone is held level above the tray by a small copy stand, well clear of it
+const TILT = 0.16, HOVER = new THREE.Vector3(0, floorY + 12.4, TZ + 0.3);
+const stand = new THREE.Group(); scene.add(stand);
+{ const sm = new THREE.MeshPhysicalMaterial({ color: 0x3a403d, roughness: 0.4, metalness: 0.85, envMapIntensity: 0.7 });
+  const zr = TZ - TD / 2 - 2.6, farZ = HOVER.z - Math.cos(TILT) * BH / 2, farY = HOVER.y - Math.sin(TILT) * BH / 2 - 0.55, colH = farY + 1.6 - floorY;
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, colH, 24), sm); col.position.set(0, colH / 2, zr); col.castShadow = true; stand.add(col);
+  const foot = new THREE.Mesh(new RoundedBoxGeometry(6.4, 0.34, 3.2, 3, 0.16), sm); foot.position.set(0, 0.17, zr); foot.castShadow = true; foot.receiveShadow = true; stand.add(foot);
+  const len = farZ + 1.6 - zr, arm = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.34, len, 2, 0.12), sm); arm.position.set(0, farY - floorY, zr + len / 2 - 0.2); arm.castShadow = true; stand.add(arm);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.7, 24), sm); knob.rotation.z = Math.PI / 2; knob.position.set(0.45, farY - floorY, zr); stand.add(knob);
+  const clamp = new THREE.Mesh(new RoundedBoxGeometry(3.4, 0.26, 2.4, 2, 0.1), sm); clamp.position.set(0, farY - floorY + 0.3, farZ + 1.0); clamp.rotation.x = TILT; clamp.castShadow = true; stand.add(clamp);
+  stand.position.y = floorY;
+}
+
+// ---------- grains: milled-rice kernels, one instanced mesh, three poses per grain ----------
+function kernelGeo(ws, hs) {        // unit kernel: length 1 on x, thickness 1 on y, width 1 on z; blunt-tapered ends, slightly flat belly
+  const g = new THREE.SphereGeometry(0.5, ws, hs); g.rotateZ(Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) * 2, ax = Math.min(1, Math.abs(x)), c0 = Math.sqrt(Math.max(1e-6, 1 - ax * ax));
+    const want = Math.pow(1 - Math.pow(ax, 2.7), 0.62) * (1 - 0.1 * x), k = ax > 0.999 ? 0 : want / c0;
+    let y = p.getY(i) * k; const z = p.getZ(i) * k; if (y < 0) y *= 0.82; p.setXYZ(i, p.getX(i), y + 0.04 * (1 - ax * ax), z); }
+  g.computeVertexNormals(); return g;
+}
+const N = GD.grains.length, NC = { c: 0, o: 0, f: 0, u: 0, b: 0 };
+const grainMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, sheen: 0.6, sheenRoughness: 0.5, sheenColor: 0xfff3dc,
+  clearcoat: 0.18, clearcoatRoughness: 0.55, emissive: 0x1a150c, envMapIntensity: 0.55 });   // soft, slightly translucent-looking off-white
+const rice = new THREE.InstancedMesh(kernelGeo(LITE ? 10 : 14, LITE ? 6 : 9), grainMat, N); rice.castShadow = true; rice.receiveShadow = !LITE; rice.frustumCulled = false; scene.add(rice);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+const BASE = { dhan50: [0xF2ECDD, 0xE9DEC4], dhan28: [0xFAF7EF, 0xF1ECDF], wheat: [0xC9995A, 0xB98646], husk: [0xB78D4E, 0xA57A3C], stone: [0x8C8578, 0x77716A] };   // long grain, chalkier medium grain, amber and grey foreign matter
+const CCOL = { c: new THREE.Color(0x3C8D5A), o: new THREE.Color(0x3F6FB5), f: new THREE.Color(0x2A2A2A), u: new THREE.Color(0xD2443B) };
+const CEN = { c: [-2.6, 3.5], o: [5.4, 6.7], f: [5.4, 2.7], u: [5.4, -0.9] }, CZ = 1.0, CK = 0.25;
+const G = [];
+{ const idx = { c: 0, o: 0, f: 0, u: 0, b: 0 }, e = new THREE.Euler(), up = new THREE.Vector3(0, 1, 0);
+  for (const [id, px, py, deg, Lp, Wp, k, cls, Lmm, Wmm] of GD.grains) {
+    const j = idx[k]++; NC[k]++;
+    const L = Lmm / 10 * (0.93 + rnd() * 0.14), W = Wmm / 10 * (0.95 + rnd() * 0.1), th = W * (cls === 'stone' ? 0.9 : 0.78);
+    const T = new THREE.Vector3((px / GD.w - 0.5) * TW, trayTop + th * TS * 0.42, TZ + (py / GD.h - 0.5) * TD);
+    const Tq = new THREE.Quaternion().setFromAxisAngle(up, -deg * Math.PI / 180); if (rnd() < 0.5) Tq.multiply(new THREE.Quaternion().setFromAxisAngle(up, Math.PI));
+    const r2 = CK * Math.sqrt(j + 0.5), an = j * 2.399963;
+    const cen = CEN[k] || [0, 0], C = new THREE.Vector3(cen[0] + r2 * Math.cos(an), cen[1] + r2 * Math.sin(an), CZ + gauss() * 0.22);
+    const Cq = new THREE.Quaternion().setFromEuler(e.set(Math.PI / 2 + (rnd() - 0.5) * 0.6, (rnd() - 0.5) * 0.5, 0.95 + (rnd() - 0.5) * 0.5));
+    const q = rnd(); let x, z;                                  // floor scatter around the phone, for the hero and app views
+    if (q < 0.45) { x = gauss() * 9; z = 2 + rnd() * 9; } else if (q < 0.8) { x = -10 + gauss() * 2.2; z = 7 + gauss() * 1.6; } else { x = 10 + gauss() * 1.8; z = 5 + gauss() * 1.4; }
+    const F = new THREE.Vector3(x, floorY + th * 0.42, z);
+    const Fq = new THREE.Quaternion().setFromEuler(e.set(0, rnd() * Math.PI * 2, 0));
+    const b = BASE[cls] || BASE.dhan50, base = new THREE.Color(b[0]).lerp(new THREE.Color(b[1]), rnd());
+    G.push({ id, k, T, Tq, C, Cq, F, Fq, d: rnd() * 0.42 + (py / GD.h) * 0.12, ph: rnd() * 6.28, base, col: CCOL[k] || base, tcol: k === 'f' || k === 'b' ? base : CCOL[k],
+      sT: new THREE.Vector3(L * TS, th * TS, W * TS), sC: new THREE.Vector3(L, th, W) });
+  }
+}
+// pose of grain g at whole step s -> [position, quaternion, colour, scale, floats]
+function pose(g, s) {
+  if (s <= 0 || s >= LAST) return [g.F, g.Fq, g.base, g.sC, 0];
+  if (s === 1 || g.k === 'b') return [g.T, g.Tq, g.base, g.sT, 0];      // broken kernels stay on the tray: set aside, not scored
+  if (s === 2) return g.k === 'u' ? [g.T, g.Tq, g.base, g.sT, 0] : [g.C, g.Cq, g.col, g.sC, 1];
+  if (s === 3) return [g.C, g.Cq, g.col, g.sC, 1];
+  return [g.T, g.Tq, g.tcol, g.sT, 0];
+}
+const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _c = new THREE.Color();
+function drawGrains(Q, t) {
+  const s = Math.min(LAST - 1, Math.floor(Q)), f = Q - s;
+  for (let i = 0; i < N; i++) {
+    const g = G[i], a = pose(g, s), b = pose(g, s + 1), same = a[0] === b[0];
+    const u = same ? (f > 0.5 ? 1 : 0) : ease((f - g.d) / 0.46);
+    _p.lerpVectors(a[0], b[0], u); if (!same) _p.y += Math.sin(Math.PI * u) * (s === 0 || s === LAST - 1 ? 3.2 : 1.6);
+    const fl = lerp(a[4], b[4], u); if (fl > 0 && !RM) _p.y += Math.sin(t * 1.1 + g.ph) * 0.07 * fl;
+    _q.slerpQuaternions(a[1], b[1], u);
+    _c.lerpColors(a[2], b[2], same ? ease((f - g.d * 0.8) / 0.4) : u);
+    _s.lerpVectors(a[3], b[3], u);
+    _m.compose(_p, _q, _s); rice.setMatrixAt(i, _m); rice.setColorAt(i, _c);
+  }
+  rice.instanceMatrix.needsUpdate = true; rice.instanceColor.needsUpdate = true;
+}
+
+// ---------- Estimate: the interval bar (illustrative example: 13.1%, bounds 8.6–18.9%, trigger 7%) ----------
+const EX = { lo: 8.6, pt: 13.1, hi: 18.9, trig: 7, max: 25 };
+const BARW = 14, BY = 3.4, BZ = 2.2, bx = v => -BARW / 2 + v / EX.max * BARW;
+const bar = new THREE.Group(); bar.position.set(0, BY, BZ); scene.add(bar);
+const mk = (geo, col, o = {}) => new THREE.Mesh(geo, new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: 0.5, envMapIntensity: ENVI }, o)));
+const track3 = mk(new RoundedBoxGeometry(BARW, 1.1, 0.4, 4, 0.2), 0xEDEBE6); track3.castShadow = true; bar.add(track3);
+const zoneW = EX.trig / EX.max * BARW;
+const zone = mk(new RoundedBoxGeometry(zoneW, 1.1, 0.44, 4, 0.2), 0xCFE5D6); zone.position.x = -BARW / 2 + zoneW / 2; bar.add(zone);
+const pole = mk(new RoundedBoxGeometry(0.16, 3.0, 0.6, 2, 0.07), 0xD9A21B, { metalness: 0.3, roughness: 0.35 }); pole.position.set(bx(EX.trig), 0.2, 0.05); pole.castShadow = true; bar.add(pole);
+const ci = mk(new RoundedBoxGeometry(1, 0.52, 0.5, 4, 0.2), 0xB3352C); ci.position.z = 0.22; ci.castShadow = true; bar.add(ci);
+const capL = mk(new RoundedBoxGeometry(0.14, 1.0, 0.56, 2, 0.06), 0xB3352C), capR = capL.clone(); capL.position.z = capR.position.z = 0.22; bar.add(capL, capR);
+const dot = mk(new THREE.SphereGeometry(0.46, 32, 20), 0xffffff, { roughness: 0.25 }); dot.position.set(bx(EX.pt), 0, 0.5); dot.castShadow = true; bar.add(dot);
+const ring = mk(new THREE.TorusGeometry(0.5, 0.13, 14, 40), 0xB3352C); ring.position.copy(dot.position); bar.add(ring);
+
+
+// ---------- Explain: one grain with a Grad-CAM heat map (the grain selected on the app's grain map) ----------
+const heroSrc = G.find(g => g.id === GD.sel) || G.find(g => g.k === 'o');
+const heroTex = (() => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const x = cv.getContext('2d');
+  x.fillStyle = '#26358f'; x.fillRect(0, 0, 256, 512);
+  for (const cx of [64, 192, -64, 320]) { const gr = x.createRadialGradient(cx, 170, 4, cx, 170, 150);
+    gr.addColorStop(0, 'rgba(226,30,22,1)'); gr.addColorStop(0.2, 'rgba(246,120,20,1)'); gr.addColorStop(0.4, 'rgba(250,214,40,.96)');
+    gr.addColorStop(0.6, 'rgba(110,215,95,.85)'); gr.addColorStop(0.8, 'rgba(40,180,220,.55)'); gr.addColorStop(1, 'rgba(38,53,143,0)');
+    x.save(); x.translate(cx, 170); x.scale(0.62, 1); x.translate(-cx, -170); x.fillStyle = gr; x.fillRect(-400, -200, 1200, 800); x.restore(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t; })();
+const hero = new THREE.Mesh(kernelGeo(48, 28), new THREE.MeshPhysicalMaterial({ map: heroTex, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.4, envMapIntensity: ENVI }));
+hero.castShadow = true; hero.visible = false; scene.add(hero);
+const HERO = new THREE.Vector3(0, 2.6, 2.6), HSC = new THREE.Vector3(6.6, 1.75, 2.25);
+
+// ---------- Seal: the evidence chain ----------
+const chain = new THREE.Group(); chain.position.set(0, 3.0, 2.2); scene.add(chain);
+const REC = DATA.records;   // five records with the same numbers and hashes as the evidence-log screen
+const blocks = [], links = [];
+{ const PITCH = 3.1, bg = new RoundedBoxGeometry(2.4, 2.4, 0.7, 4, 0.3);
+  REC.forEach((r, i) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d');
+    x.fillStyle = i === REC.length - 1 ? '#176B3A' : '#F7F9F7'; x.fillRect(0, 0, 256, 256);
+    const fg = i === REC.length - 1 ? '#ffffff' : '#1E2328', mu = i === REC.length - 1 ? 'rgba(255,255,255,.75)' : '#5F6B74';
+    x.textAlign = 'center'; x.fillStyle = mu; x.font = '600 36px ui-monospace,Menlo,Consolas,monospace'; x.fillText('#' + r.no, 128, 66);
+    x.fillStyle = fg; x.font = '700 58px -apple-system,Segoe UI,Roboto,sans-serif'; x.fillText(r.kind, 128, 146);
+    x.fillStyle = mu; x.font = '500 30px ui-monospace,Menlo,Consolas,monospace'; x.fillText(r.hash + '…', 128, 206);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO;
+    const side = new THREE.MeshStandardMaterial({ color: i === REC.length - 1 ? 0x125830 : 0xdfe6e1, roughness: 0.5, envMapIntensity: ENVI });
+    const front = new THREE.MeshBasicMaterial({ map: t, toneMapped: false });   // unlit, so the text stays crisp
+    const b = new THREE.Mesh(bg, [side, side, side, side, front, side]); b.position.x = (i - (REC.length - 1) / 2) * PITCH; b.castShadow = true; chain.add(b); blocks.push(b);
+    if (i) { const gold = new THREE.MeshStandardMaterial({ color: 0xD9A21B, metalness: 0.5, roughness: 0.3 });
+      let l;
+      if (REC[i].no - REC[i - 1].no > 1) { l = new THREE.Group(); for (const dx of [-0.24, 0, 0.24]) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), gold); d.position.y = dx; l.add(d); } }   // records in between are not drawn
+      else l = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, PITCH - 2.2, 14), gold);
+      l.rotation.z = Math.PI / 2; l.position.x = b.position.x - PITCH / 2; chain.add(l); links.push(l); }
+  });
+}
+const seal = new THREE.Group(); chain.add(seal);
+{ const gold = new THREE.MeshStandardMaterial({ color: 0xD9A21B, metalness: 0.6, roughness: 0.28 });
+  const d = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.16, 40), gold); d.rotation.x = Math.PI / 2; d.castShadow = true; seal.add(d);
+  const sh = new THREE.Shape(); sh.moveTo(-0.3, 0.02); sh.lineTo(-0.1, -0.2); sh.lineTo(0.32, 0.22); sh.lineTo(0.24, 0.3); sh.lineTo(-0.1, -0.04); sh.lineTo(-0.22, 0.1);
+  const ck = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: 0xffffff })); ck.position.z = 0.09; seal.add(ck);
+  const last = blocks[blocks.length - 1]; seal.position.set(last.position.x + 1.05, 1.05, 0.5);
+}
+
+
+// ---------- labels pinned to 3D points (windows are in timeline units: step k rests at Q = k) ----------
+const LB = $('labels'), labels = [];
+function label(cls, html, pos, w, o = {}) { const el = document.createElement('div'); el.className = 'lb ' + cls; el.innerHTML = html; LB.appendChild(el);
+  const L = Object.assign({ el, pos, w, o: -1 }, o); labels.push(L); return L; }
+const dotc = k => '<i style="background:#' + CCOL[k].getHexString() + '"></i>';
+const CR = k => CK * Math.sqrt(NC[k]);
+label('c', dotc('c') + 'Claimed variety <em>' + NC.c + '</em>', new THREE.Vector3(CEN.c[0] - 1.4, CEN.c[1] + CR('c') + 0.7, CZ), Q => win(Q, 1.75, 2, 3.05, 3.3));
+label('c', dotc('o') + 'Other trained <em>' + NC.o + '</em>', new THREE.Vector3(CEN.o[0], CEN.o[1] + CR('o') + 0.8, CZ), Q => win(Q, 1.8, 2, 3.05, 3.3));
+label('c', dotc('f') + 'Foreign matter <em>' + NC.f + '</em>', new THREE.Vector3(CEN.f[0], CEN.f[1] + CR('f') + 0.75, CZ), Q => win(Q, 1.85, 2, 3.05, 3.3));
+label('c', dotc('u') + 'Unfamiliar <em>' + NC.u + '</em>', new THREE.Vector3(CEN.u[0], CEN.u[1] + CR('u') + 0.75, CZ), Q => win(Q, 2.75, 3, 3.05, 3.3));
+label('c', '<i style="background:#fff;box-shadow:inset 0 0 0 1.5px #9aa3a0"></i>Broken, set aside <em>' + NC.b + '</em>', new THREE.Vector3(0, trayTop + 0.5, TZ + TD / 2 - 0.9), Q => win(Q, 1.85, 2, 3.05, 3.3));
+const barW = Q => win(Q, 3.45, 3.7, 4.08, 4.4);
+const V = (x, y) => new THREE.Vector3(x, BY + y, BZ + 0.3);
+label('ax', '0', V(bx(0), -1.15), barW); label('ax', '25%', V(bx(25), -1.15), barW);
+label('t', '7% trigger', V(bx(EX.trig), 2.25), Q => Math.min(barW(Q), cl(Q, 3.66, 3.74)));
+const lLo = label('n', '', V(bx(EX.lo), 1.05), Q => Math.min(barW(Q), cl(Q, 3.82, 3.9)));
+const lPt = label('n big', EX.pt + '%', V(bx(EX.pt), 1.25), Q => Math.min(barW(Q), cl(Q, 3.74, 3.8)));
+const lHi = label('n', '', V(bx(EX.hi), 1.05), Q => Math.min(barW(Q), cl(Q, 3.82, 3.9)));
+label('d', '<i><svg viewBox="0 0 24 24"><path d="M6 21V4.2M6 4.5h11.2l-2.3 4 2.3 4H6"/></svg></i>Flag <em>· lower bound above 7%</em>', V(0, -2.7), Q => Math.min(barW(Q), cl(Q, 3.96, 4)));
+label('c ex', 'Example sample, illustrative', V(0, 3.75), barW);
+label('c', 'Grad-CAM heat map <em>· from the lab laptop</em>', new THREE.Vector3(HERO.x, HERO.y + 3.2, HERO.z), Q => win(Q, 4.8, 5, 5.08, 5.35));
+label('c', 'Chain head <em>· countersigned</em>', new THREE.Vector3(0, chain.position.y + 2.6, chain.position.z), Q => win(Q, 5.9, 6, 6.06, 6.3));
+const _v = new THREE.Vector3();
+function drawLabels(Q) {
+  const W = innerWidth, H = innerHeight;
+  for (const L of labels) { const o = L.w(Q);
+    if (o < 0.01) { if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } continue; }
+    _v.copy(L.pos).project(camera); const x = (_v.x * 0.5 + 0.5) * W, y = (-_v.y * 0.5 + 0.5) * H;
+    L.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%)';
+    if (L.o === 0) L.el.style.visibility = 'visible'; L.el.style.opacity = o.toFixed(3); L.o = o; }
+}
+
+// ---------- page: text blocks, scroll track, rail, pills ----------
+const ARW = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+const texts = $('texts'), track = $('track'), rail = $('rail'), bar2 = $('bar'), TX = [];
+function tx(cls, html, k) { const el = document.createElement('section'); el.className = 'tx ' + cls; el.innerHTML = html; texts.appendChild(el); TX.push({ el, k, o: -1 }); return el; }
+const ILL = '<div class="ill">' + STORY.ill + '</div>';
+const heroEl = tx('hero', '<h1>' + STORY.hero.t + '</h1><p>' + STORY.hero.p + '</p><div class="cta"><button class="p" id="ctaStory">See how it works' + ARW + '</button><button class="s" id="ctaTry">Try the app</button></div>' + ILL, 0);
+STORY.steps.forEach((s, i) => tx('cap', '<div class="k">' + (i + 1) + ' / ' + NS + '<b>' + s.n + '</b></div><h2>' + s.t + '</h2><p>' + s.p + '</p>' + ILL, i + 1));
+const appEl = tx('app', '<div class="k">The app</div><h2>' + STORY.app.t + '</h2><p>' + STORY.app.p + '</p><div class="cta"><button class="p" id="ctaTry2">Try the app full size</button></div><div class="credit">' + STORY.credit + '</div>', LAST);
+const NAMES = ['Overview', ...STORY.steps.map(s => s.n), 'The app'];
+NAMES.forEach((n, i) => { track.appendChild(document.createElement('section'));
+  const b = document.createElement('button'); b.setAttribute('aria-label', n); b.innerHTML = '<span>' + n + '</span><i></i>'; b.onclick = () => goStep(i); rail.appendChild(b); });
+const bkBtn = document.createElement('button'); bkBtn.className = 'bk'; bkBtn.setAttribute('aria-label', 'Back to the previous screen'); bkBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'; bkBtn.onclick = () => goBack(); bar2.appendChild(bkBtn);
+const pills = SCREENS.map((s, i) => { const b = document.createElement('button'); b.textContent = s.label; b.onclick = () => go(i); bar2.appendChild(b); return b; });
+function mark(smooth) {
+  pills.forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); }); bkBtn.disabled = !hist.length && cur === 0;
+  const b = pills[cur];   // keep the active pill in view when the bar scrolls (phones)
+  if (b && bar2.scrollWidth > bar2.clientWidth) bar2.scrollTo({ left: b.offsetLeft - bkBtn.offsetWidth - 12, behavior: RM || !smooth ? 'auto' : 'smooth' });
+}
+let scrKey = '';
+function go(i) { if (SCREENS.length && i !== cur) show(i, i > cur ? 1 : -1, i < cur); }
+mark(false);
+let P = 0, Pt = 0, stepH = innerHeight, snap = true;
+const appMode = () => P < 0.13 || P > LAST - 0.13;
+function goStep(i, instant) { i = Math.max(0, Math.min(LAST, i)); scrollTo({ top: i * stepH, behavior: RM || instant ? 'auto' : 'smooth' }); }
+$('ctaStory').onclick = $('navStory').onclick = () => goStep(1);
+$('navApp').onclick = () => goStep(LAST);
+$('ctaTry').onclick = $('ctaTry2').onclick = tryOpen;
+$('home').onclick = () => goStep(0);
+addEventListener('keydown', ev => {
+  if ($('about').classList.contains('on')) { if (ev.key === 'Escape') about(false); return; }
+  if (flat) { if (ev.key === 'Escape') tryClose(); else if (ev.key === 'Backspace') { goBack(); ev.preventDefault(); } return; }
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const k = ev.key, at = Math.round(Pt), onBtn = ev.target.closest && ev.target.closest('button');
+  if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey && !onBtn)) { goStep(at + 1); ev.preventDefault(); }
+  else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey && !onBtn)) { goStep(at - 1); ev.preventDefault(); }
+  else if (k === 'Home') { goStep(0); ev.preventDefault(); } else if (k === 'End') { goStep(LAST); ev.preventDefault(); }
+  else if (k === 'Backspace' && appMode()) { goBack(); ev.preventDefault(); }
+  else if ((k === 'ArrowRight' || k === 'ArrowLeft') && SCREENS.length) { const d = k === 'ArrowRight' ? 1 : -1;
+    if (appMode()) go((cur + d + SCREENS.length) % SCREENS.length); else goStep(at + d); ev.preventDefault(); } });
+// tapping the 3D phone: ray to the screen, hit point to screen coordinates, then the hotspot under it (a drag turns the scene, a swipe scrolls)
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null, hov = null;
+function screenPt(cx, cy) { ptr.set(cx / innerWidth * 2 - 1, -cy / innerHeight * 2 + 1); ray.setFromCamera(ptr, camera); const h = ray.intersectObject(scrA)[0]; return h && h.uv ? { x: h.uv.x * 390, y: (1 - h.uv.y) * 844 } : null; }
+const glEl = renderer.domElement;
+glEl.addEventListener('pointerdown', ev => { down = ev.isPrimary ? [ev.clientX, ev.clientY, performance.now()] : null; });
+glEl.addEventListener('pointerup', ev => {
+  if (!down || !ev.isPrimary) return; const d = down; down = null;
+  if (Math.hypot(ev.clientX - d[0], ev.clientY - d[1]) > (ev.pointerType === 'touch' ? 12 : 5) || performance.now() - d[2] > 600 || !appMode() || !phone.visible) return;
+  const p = screenPt(ev.clientX, ev.clientY); if (p) tapAt(p.x, p.y);
+});
+glEl.addEventListener('pointercancel', () => { down = null; idle = 0; });
+glEl.addEventListener('pointermove', ev => { hov = ev.pointerType === 'mouse' && !ev.buttons ? [ev.clientX, ev.clientY] : null; if (!hov) glEl.style.cursor = ''; });
+glEl.addEventListener('pointerleave', () => { hov = null; });
+function about(on) { $('about').classList.toggle('on', on); (on ? $('aboutClose') : $('aboutBtn')).focus(); }
+$('aboutBtn').onclick = () => about(true); $('aboutClose').onclick = () => about(false);
+$('about').addEventListener('click', ev => { if (ev.target === $('about')) about(false); });
+
+// ---------- layout: three free areas (hero, story, app); the scene is fitted to a blend of them ----------
+const FIT = { story: [24.4, 18.6], phone: [18.8, 10.4] };       // height, width that must stay in view
+const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+const A = { hero: null, story: null, app: null };
+function layout() {
+  const W = innerWidth, H = innerHeight; stepH = track.firstChild.getBoundingClientRect().height || H;
+  renderer.setSize(W, H); camera.aspect = W / H;
+  const side = heroEl.getBoundingClientRect().width < W * 0.6;   // text beside the scene, or above it
+  const topB = $('top').getBoundingClientRect().bottom, barT = bar2.getBoundingClientRect().top, hasRail = getComputedStyle(rail).display !== 'none';
+  for (const t of TX) { t.h = t.el.offsetHeight; t.el.style.marginTop = side ? (-t.h / 2 + topB / 2) + 'px' : '0'; }
+  const bottomOf = els => Math.max(...els.map(t => t.el.offsetTop + t.h));
+  const area = (name, fit, els, withBar) => {
+    let top, left, right = hasRail ? 56 : 8, bottom = withBar ? H - barT + 10 : 14;
+    if (side) { top = topB + 10; left = heroEl.getBoundingClientRect().right + 16; } else { top = bottomOf(els) + 6; left = 8; }
+    const aw = Math.max(60, W - left - right), ah = Math.max(60, H - top - bottom);
+    A[name] = { d: Math.max((fit[0] / 2) / (tanHalf * ah / H), (fit[1] / 2) / (tanHalf * (W / H) * aw / W), 20), cx: left + aw / 2, cy: top + ah / 2 };
+  };
+  area('hero', FIT.phone, [TX[0]], true); area('story', FIT.story, TX.slice(1, NS + 1), false); area('app', side ? FIT.phone : [16.6, 8.2], [TX[LAST]], true);
+  vo = ''; trySize(); mark(false);
+}
+let pend = 0, vo = ''; const relayout = () => { cancelAnimationFrame(pend); pend = requestAnimationFrame(() => { layout(); snap = true; }); };
+addEventListener('resize', relayout); addEventListener('orientationchange', () => setTimeout(relayout, 250));
+if (window.ResizeObserver) new ResizeObserver(relayout).observe(heroEl);
+layout();
+
+// ---------- frame loop ----------
+let tPrev = performance.now(), tNow = 0, appT = 0;
+const off = new THREE.Vector3(), sph = new THREE.Spherical(), tgt = new THREE.Vector3();
+const PHI_PHONE = 1.5, PHI_STORY = Math.PI * 0.33, TH_STORY = -0.2, TY_STORY = -3.0, TY_PHONE = 0.6;
+const HOVQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2 + TILT, 0, 0)), UPQ = new THREE.Quaternion(), _e = new THREE.Euler(), UPP = new THREE.Vector3();
+{ off.setFromSpherical(sph.set(A.hero.d * (RM ? 1 : 1.16), PHI_PHONE - (RM ? 0 : 0.1), RM ? 0 : -0.3)); controls.target.set(0, TY_PHONE, 0); camera.position.copy(controls.target).add(off); controls.update(); }
+let lastQ = -1, lastFloat = false, railAt = -1, navAt = '';
+const hintEl = $('hint'), prog = $('prog');
+function setO(el, o, y) { el.style.opacity = o.toFixed(3); el.style.transform = y ? 'translate3d(0,' + y.toFixed(1) + 'px,0)' : ''; el.style.visibility = o < 0.01 ? 'hidden' : 'visible'; }
+(function tick() {
+  const now = performance.now(), dt = Math.min((now - tPrev) / 1000, 0.05); tPrev = now; tNow += dt; const t = tNow;
+  // scroll position scrubs the timeline; a little smoothing takes the steps out of wheel input
+  Pt = Math.max(0, Math.min(LAST, scrollY / stepH));
+  if (RM) P = Math.round(Pt); else if (snap) P = Pt; else { P += (Pt - P) * (1 - Math.exp(-dt * 10)); if (Math.abs(Pt - P) < 0.0004) P = Pt; }
+  const moving = Math.abs(Pt - P) > 0.002;
+  const s0 = Math.min(LAST - 1, Math.floor(P)), Q = s0 + cl(P - s0, 0.14, 0.86);      // each step rests for a while around its scroll stop
+  const wh = 1 - ease(cl(Q, 0, 1)), wa = ease(cl(Q, LAST - 1, LAST)), ws = 1 - wh - wa, kf = wh + wa;
+
+  // text, pills, rail, progress
+  for (const T of TX) { const o = T.k === 0 ? 1 - cl(P, 0.1, 0.42) : T.k === LAST ? cl(P, LAST - 0.42, LAST - 0.1) : win(P, T.k - 0.5, T.k - 0.2, T.k + 0.2, T.k + 0.5);
+    if (Math.abs(o - T.o) > 0.003 || (o > 0 && o < 1)) { setO(T.el, o, RM ? 0 : (T.k - P) * 46); T.o = o; T.el.style.pointerEvents = o > 0.6 ? 'auto' : 'none'; } }
+  const bo = Math.max(1 - cl(P, 0.1, 0.4), cl(P, LAST - 0.4, LAST - 0.1));
+  if (bo !== bar2._o) { bar2._o = bo; bar2.style.opacity = bo.toFixed(3); bar2.style.pointerEvents = bo > 0.6 ? 'auto' : 'none'; bar2.style.visibility = bo < 0.01 ? 'hidden' : 'visible'; hintEl.style.opacity = bo.toFixed(3); }
+  const at = Math.round(P); if (at !== railAt) { railAt = at; [...rail.children].forEach((b, j) => { b.className = j === at ? 'on' : j < at ? 'past' : ''; b.setAttribute('aria-current', j === at ? 'step' : 'false'); }); }
+  const nv = P > LAST - 0.5 ? 'a' : P > 0.5 ? 's' : ''; if (nv !== navAt) { navAt = nv; $('navStory').classList.toggle('on', nv === 's'); $('navApp').classList.toggle('on', nv === 'a'); }
+  prog.style.transform = 'scaleX(' + (P / LAST).toFixed(4) + ')';
+
+  // view: blend the three free areas, then ease the camera to the pose of this point in the story
+  const W = innerWidth, H = innerHeight;
+  const FIT_D = A.hero.d * wh + A.story.d * ws + A.app.d * wa, cx = A.hero.cx * wh + A.story.cx * ws + A.app.cx * wa, cy = A.hero.cy * wh + A.story.cy * ws + A.app.cy * wa;
+  const vk = cx.toFixed(1) + '|' + cy.toFixed(1) + '|' + W + '|' + H;
+  if (vk !== vo) { vo = vk; camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H); camera.updateProjectionMatrix(); }
+  tgt.set(0, lerp(TY_STORY, TY_PHONE, kf), 0);
+  const a = snap ? 1 : 1 - Math.exp(-dt * (moving ? 9 : 2.2));
+  if (snap || idle >= 0 && (idle += dt, moving || idle > 2.5 || t < 3)) {
+    controls.target.lerp(tgt, a);
+    off.subVectors(camera.position, controls.target); sph.setFromVector3(off);
+    sph.theta += (TH_STORY * ws - sph.theta) * a; sph.phi += (lerp(PHI_STORY, PHI_PHONE, kf) - sph.phi) * a; sph.radius += (FIT_D - sph.radius) * a;
+    off.setFromSpherical(sph); camera.position.copy(controls.target).add(off);
+  }
+  snap = false;
+
+  // phone: upright and free in the hero, lowered onto the stand for the photo, away during the story, back for the app
+  UPP.set(0, 0.6 + (RM ? 0 : Math.sin(t * 0.9) * 0.16), 0); UPQ.setFromEuler(_e.set(-0.05, -0.2 + (RM ? 0 : Math.sin(t * 0.25) * 0.07), 0));
+  let m = 0;
+  if (Q <= 1) { const g = ease(cl(Q, 0.04, 0.9)); phone.visible = true; phone.position.lerpVectors(UPP, HOVER, g); phone.position.y += Math.sin(Math.PI * g) * 2.2; phone.quaternion.slerpQuaternions(UPQ, HOVQ, g); phone.scale.setScalar(1); m = eout(cl(Q, 0.34, 0.62)); }
+  else if (Q < 2) { const up = eout(cl(Q, 1.12, 1.7)); phone.visible = up < 0.999; phone.position.copy(HOVER); phone.position.y += up * 9; phone.quaternion.copy(HOVQ); phone.scale.setScalar(Math.max(0.001, 1 - Math.pow(up, 1.5))); m = 1; }
+  else if (Q > LAST - 1) { const g = eout(cl(Q, LAST - 0.85, LAST)); phone.visible = g > 0.001; phone.position.set(0, lerp(-5, UPP.y, g), 0);
+    phone.quaternion.setFromEuler(_e.set(-0.05, lerp(-2.4, -0.2, g) + (RM ? 0 : Math.sin(t * 0.25) * 0.07 * g), 0)); phone.scale.setScalar(Math.max(0.001, g)); }
+  else phone.visible = false;
+  if (m !== morph) { morph = m; dirty = true; }      // the screen cross-fades to the capture view as the phone settles on the stand
+  const sv = ease(cl(Q, 0.25, 0.8)) * (1 - eout(cl(Q, 1.12, 1.6))); stand.visible = sv > 0.002; stand.scale.set(1, Math.max(0.001, sv), 1);
+  const fl = win(Q, 1.03, 1.1, 1.1, 1.3); flash.visible = fl > 0.01; flash.material.opacity = fl * 0.28;
+
+  // the app on the phone
+  if (autoT && now > autoT) { autoT = 0; if (cur === AI && !tr) show(START, 1, true); }
+  const live = appMode() && shown;
+  if (live && !flat) { appT += dt; if (!hinted && appT > 1.6 && !tr) firstHint(); }
+  if (hov && live && phone.visible) { const p = screenPt(hov[0], hov[1]); glEl.style.cursor = p ? (hitAt(p.x, p.y) ? 'pointer' : 'default') : 'grab'; } else if (hov) glEl.style.cursor = '';
+  if (dirty) paint(now);
+
+  // tray arrives for the story and leaves for the app
+  const tv = ease(cl(Q, 0.08, 0.55)) * (1 - ease(cl(Q, LAST - 1, LAST - 0.45))); tray.visible = tv > 0.001; tray.scale.setScalar(Math.max(0.001, tv)); tray.position.y = floorY - (1 - tv) * 1.5;
+
+  // grains
+  rice.castShadow = !(Q > 1.25 && Q < 3.75);      // grains in the air cast no shadow on the empty tray
+  const floats = Q > 1.5 && Q < 3.6 && !RM;
+  if (Q !== lastQ || floats || lastFloat) drawGrains(Q, t); lastFloat = floats;
+
+  // interval bar
+  const bw = win(Q, 3.4, 4, 4.08, 4.5), bo2 = cl(Q, 4.08, 4.5), ba = cl(Q, 3.4, 4);
+  bar.visible = bw > 0.001;
+  if (bar.visible) {
+    bar.scale.setScalar(bo2 > 0 ? Math.max(0.001, 1 - ease(bo2)) : 1); bar.position.y = BY + (bo2 > 0 ? ease(bo2) * 2 : 0);
+    const a0 = eout(cl(ba, 0, 0.3)); track3.scale.set(Math.max(0.001, a0), 1, 1); zone.scale.set(Math.max(0.001, a0), 1, 1); zone.position.x = (-BARW / 2 + zoneW / 2) * a0;
+    const a1 = back(cl(ba, 0.28, 0.5)); pole.visible = a1 > 0; pole.scale.set(1, Math.max(0.001, a1), 1);
+    const a2 = back(cl(ba, 0.5, 0.64)); dot.visible = ring.visible = a2 > 0; dot.scale.setScalar(Math.max(0.001, a2)); ring.scale.setScalar(Math.max(0.001, a2));
+    const a3 = ease(cl(ba, 0.62, 0.97)), lo = lerp(EX.pt, EX.lo, a3), hi = lerp(EX.pt, EX.hi, a3);
+    ci.visible = capL.visible = capR.visible = a3 > 0.001; ci.scale.x = Math.max(0.001, bx(hi) - bx(lo)); ci.position.x = (bx(hi) + bx(lo)) / 2; capL.position.x = bx(lo); capR.position.x = bx(hi);
+    lLo.pos.x = bx(lo); lHi.pos.x = bx(hi);
+    const sLo = lo.toFixed(1), sHi = hi.toFixed(1); if (lLo.s !== sLo) lLo.el.textContent = lLo.s = sLo; if (lHi.s !== sHi) lHi.el.textContent = lHi.s = sHi;
+  }
+
+  // Grad-CAM grain
+  const hw = win(Q, 4.35, 5, 5.08, 5.6); hero.visible = hw > 0.001;
+  if (hero.visible) { const h = ease(hw); hero.position.lerpVectors(heroSrc.T, HERO, h); hero.scale.copy(HSC).multiplyScalar(Math.max(0.001, lerp(0.08, 1, h)));
+    hero.rotation.set(RM ? 0.5 : 0.5 + Math.sin(t * 0.7) * 0.5, 0.25, 0.42); }
+
+  // evidence chain
+  const cw = win(Q, 5.3, 6, 6.06, 6.5), ca = cl(Q, 5.3, 6), co = cl(Q, 6.06, 6.5); chain.visible = cw > 0.001;
+  if (chain.visible) {
+    chain.scale.setScalar(co > 0 ? Math.max(0.001, 1 - ease(co)) : 1);
+    blocks.forEach((b, i) => { const lastB = i === blocks.length - 1, x = lastB ? back(cl(ca, 0.6, 0.86)) : back(cl(ca, i * 0.13, i * 0.13 + 0.3));
+      b.visible = x > 0; b.scale.setScalar(Math.max(0.001, x)); b.position.y = lastB ? (1 - eout(cl(ca, 0.6, 0.86))) * 4 : 0; b.rotation.y = (1 - Math.min(1, x)) * -0.9; });
+    links.forEach((l, i) => { const x = i === links.length - 1 ? ease(cl(ca, 0.84, 0.93)) : ease(cl(ca, i * 0.13 + 0.25, i * 0.13 + 0.42)); l.visible = x > 0.001; l.scale.set(1, Math.max(0.001, x), 1); });
+    const sx = back(cl(ca, 0.92, 1)); seal.visible = sx > 0; seal.scale.setScalar(Math.max(0.001, sx)); seal.rotation.z = (1 - Math.min(1, sx)) * 1.2;
+  }
+
+  lastQ = Q;
+  controls.update(); renderer.render(scene, camera); drawLabels(Q); requestAnimationFrame(tick);
+})();
+window.__gt = { client(x, y) { const v = scrA.localToWorld(new THREE.Vector3((x / 390 - 0.5) * SW, (0.5 - y / 844) * SH, 0)).project(camera); return [(v.x * 0.5 + 0.5) * innerWidth, (-v.y * 0.5 + 0.5) * innerHeight]; }, go, goStep, tapAt, act, tryOpen, tryClose, goBack, HS, KEYS, at(p) { scrollTo(0, p * stepH); snap = true; }, get P() { return P; }, get cur() { return KEYS[cur]; }, get sel() { return selG; }, get hist() { return hist.map(i => KEYS[i]); }, get LITE() { return LITE; }, get RM() { return RM; }, get toast() { return toastEl.classList.contains('on') ? toastEl.textContent : ''; } };
+
+</script>
+<!--__VENDOR__-->
+<script type="module">
+const txt = id => document.getElementById(id).textContent;
+// no-WebGL fallback: a swipeable strip of the app screens
+window.__fallback = e => {
+  if (document.body.classList.contains('nowebgl')) return;
+  if (e) console.warn('3D view unavailable:', e);
+  const S = JSON.parse(txt('story-data')), fb = document.getElementById('fallback');
+  fb.innerHTML = '<div class="in"><h1>' + S.hero.t + '</h1><p>' + S.hero.p + '</p><p>Your browser cannot show the 3D view, so here are the eight app screens and the steps in words.</p></div><div class="strip"></div><div class="in"><ol>'
+    + S.steps.map(s => '<li><b>' + s.t + '</b>' + s.p + '</li>').join('') + '</ol><p>' + S.app.p.split('<span')[0] + '</p><p style="font-size:13px">' + S.ill + '</p><p style="font-size:14px">' + S.credit + '</p></div>';
+  const strip = fb.querySelector('.strip');
+  for (const s of JSON.parse(txt('screens-data')).screens) {
+    const f = document.createElement('figure'), img = document.createElement('img'), c = document.createElement('figcaption');
+    img.src = s.src; img.alt = s.label; img.loading = 'lazy'; c.textContent = s.label; f.append(img, c); strip.appendChild(f);
+  }
+  document.getElementById('gl')?.remove();
+  document.body.classList.add('nowebgl');
+};
+const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
+if (!hasGL || new URLSearchParams(location.search).has('flat')) window.__fallback();
+else {
+  const url = s => URL.createObjectURL(new Blob([s], { type: 'text/javascript' }));
+  const core = url(txt('src-core'));
+  const three = url(txt('src-three').split('./three.core.js').join(core));
+  const fix = s => s.split("from 'three'").join(`from '${three}'`).split('from "three"').join(`from '${three}'`);
+  const mods = { 'three/addons/controls/OrbitControls.js': url(fix(txt('src-orbit'))),
+    'three/addons/environments/RoomEnvironment.js': url(fix(txt('src-room'))),
+    'three/addons/geometries/RoundedBoxGeometry.js': url(fix(txt('src-rbox'))) };
+  let app = fix(txt('src-app'));
+  for (const [k, v] of Object.entries(mods)) app = app.split(`'${k}'`).join(`'${v}'`);
+  import(url(app)).catch(e => window.__fallback(e));
+}
+</script>
+</body>
+</html>

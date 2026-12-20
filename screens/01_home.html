@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — New sample</title><link rel="stylesheet" href="app.css">
+<style>
+.top{position:absolute;top:40px;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:680;letter-spacing:-.02em}
+.brand .mk{width:32px;height:32px;border-radius:10px;background:linear-gradient(160deg,#1F7F47,#125830);display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(23,107,58,.6)}
+.brand .mk svg{width:23px;height:23px}
+.brand em{font-style:normal;color:var(--g)}
+.lang{display:flex;height:32px;border-radius:16px;background:#E9EEEA;padding:3px;font-size:12.5px;font-weight:620;color:var(--mut)}
+.lang span{padding:0 11px;border-radius:13px;display:flex;align-items:center;height:26px}
+.lang .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lang .bn{font-size:13px;padding-top:1px}
+.body{position:absolute;top:96px;left:24px;right:24px}
+h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.028em;margin-top:8px}
+.sub{font-size:14.5px;color:var(--mut);margin-top:4px;line-height:20px}
+.pick{margin-top:18px;padding:16px 16px 16px}
+.pick .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pick .hd span:last-child{font-size:12px;color:var(--mut-2);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v{position:relative;height:66px;border-radius:16px;border:1px solid var(--rule-2);background:#FBFCFB;padding:11px 6px 0 36px}
+.v b{white-space:nowrap;display:block;font-size:14px;font-weight:650;letter-spacing:-.012em;line-height:20px}
+.v span{display:block;font-size:11.5px;color:var(--mut);line-height:15px;margin-top:2px;white-space:nowrap}
+.v .gr{position:absolute;left:5px;top:13px;width:28px;height:40px}
+.v.on{border:1.5px solid var(--g);background:var(--g-50);padding:10.5px 5.5px 0 35.5px}
+.v.on .gr{left:4.5px;top:12.5px}
+.v.on b{color:var(--g-700)}
+.v .ck{position:absolute;right:6px;top:6px;width:16px;height:16px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center}
+.v .ck svg.i{width:10px;height:10px;stroke-width:2.6}
+.code{margin-top:10px;height:64px;padding:0 16px 0 18px;display:flex;align-items:center;justify-content:space-between;border-radius:20px}
+.code .l .ov{display:block;font-size:11.5px}
+.code .l b{font-size:19px;font-weight:660;letter-spacing:.01em;line-height:24px;display:block;margin-top:2px}
+.code .r{text-align:right;font-size:12px;color:var(--mut);line-height:16px}
+.code .r b{display:block;color:var(--ink);font-weight:620;font-size:12.5px}
+.go{margin-top:14px}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-top:22px;height:26px}
+.rh h2{font-size:17px;font-weight:670;letter-spacing:-.015em}
+.row{display:flex;align-items:center;height:59px;gap:12px;border-bottom:1px solid var(--rule-2)}
+.row:last-child{border:0}
+.row .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.row .ic svg.i{width:18px;height:18px;stroke-width:2}
+.row .m{flex:1;min-width:0}
+.row .m b{display:block;font-size:15px;font-weight:640;letter-spacing:0;line-height:20px}
+.row .m span{white-space:nowrap;display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut);line-height:16px;margin-top:1px}
+.row .m span svg.i{width:13px;height:13px;color:var(--mut-2)}
+.row .e{text-align:right}
+.row .e small{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;padding-right:3px}
+.ext{display:flex;align-items:center;gap:8px;margin-top:8px;height:34px;border-radius:12px;border:1px dashed var(--rule);padding:0 10px;font-size:12px;color:var(--mut);white-space:nowrap}
+.ext svg.i{width:14px;height:14px;color:var(--mut-2)} .ext b{color:var(--ink);font-weight:620}
+.pick{margin-top:14px !important;padding:14px 14px 12px !important}
+.code{height:60px !important}.go{margin-top:12px !important}.rh{margin-top:16px !important}
+.row{height:54px !important}
+h1{margin-top:2px !important;font-size:28px !important;line-height:34px !important}
+.v{height:60px !important;padding-top:8px !important}.v .gr{top:10px !important}.v.on{padding-top:7.5px !important}.v.on .gr{top:9.5px !important}
+.rh{margin-top:14px !important}
+.sub{font-size:14px !important}
+</style></head><body>
+<div class="screen">
+  <div class="sb" data-t="10:36" data-off></div>
+  <div class="top">
+    <div class="brand"><span class="mk"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4.6" ry="9.6" transform="rotate(38 12 12)" fill="#fff"/><path d="M8.4 15.6l7.2-7.2" stroke="#176B3A" stroke-width="1.3" stroke-linecap="round" opacity=".5"/></svg></span><span>Grain<em>Trust</em></span></div>
+    <div class="lang" data-hs="Language: English or Bangla" data-toast="switch the app to Bangla."><span class="on">EN</span><span class="bn">বাংলা</span></div>
+  </div>
+  <div class="body">
+    <h1>New sample</h1>
+    <p class="sub">Check a rice sample against the variety on its label.</p>
+
+    <div class="card pick">
+      <div class="hd"><span class="ov">Claimed variety</span><span>4 trained varieties</span></div>
+      <div class="grid">
+        <div class="v" data-hs="Claimed variety: BRRI dhan28" data-toast="set the claimed variety to BRRI dhan28."><svg class="gr" viewBox="0 0 28 40"><ellipse cx="14" cy="20" rx="5.6" ry="15" fill="#E6E4DA" stroke="#B9B7AB"/></svg><b>BRRI dhan28</b><span>High-yielding</span></div>
+        <div class="v" data-hs="Claimed variety: BRRI dhan29" data-toast="set the claimed variety to BRRI dhan29."><svg class="gr" viewBox="0 0 28 40"><ellipse cx="14" cy="20" rx="5.3" ry="15.300" fill="#E6E4DA" stroke="#B9B7AB"/></svg><b>BRRI dhan29</b><span>High-yielding</span></div>
+        <div class="v" data-hs="Claimed variety: BRRI dhan34" data-toast="set the claimed variety to BRRI dhan34."><svg class="gr" viewBox="0 0 28 40"><ellipse cx="14" cy="20" rx="5" ry="10.5" fill="#E6E4DA" stroke="#B9B7AB"/></svg><b>BRRI dhan34</b><span>Aromatic</span></div>
+        <div class="v on" data-hs="Claimed variety: BRRI dhan50, selected" data-info="BRRI dhan50 is the claimed variety for this sample."><svg class="gr" viewBox="0 0 28 40"><ellipse cx="14" cy="20" rx="4.8" ry="17.500" fill="#fff" stroke="#3C8D5A" stroke-width="1.300"/></svg><b>BRRI dhan50</b><span>Aromatic</span><i class="ck"><i data-i="check"></i></i></div>
+      </div>
+
+    </div>
+
+    <div class="card code" data-go="04_result.html" data-hs="Sample GT-0427: open its result">
+      <div class="l"><span class="ov">Sample code</span><b class="num">GT-0427</b></div>
+      <div class="r"><b>2 trays · phone P1</b>about 500 grains each</div>
+    </div>
+
+    <div class="btn p go" data-go="02_capture.html" data-hs="Start guided capture"><i data-i="camera"></i>Start guided capture</div>
+
+    <div class="rh"><h2>Recent samples</h2><span class="chip neu sm" data-go="07_evidence.html" data-hs="Chain verified: open the evidence log"><i data-i="shield"></i>Chain verified</span></div>
+    <div class="list">
+      <div class="row" data-hs="Sample GT-0426, within limit" data-toast="open GT-0426: within limit, bounds 1.9–5.6%."><span class="ic" style="background:var(--g-50);color:var(--g)"><i data-i="check"></i></span>
+        <div class="m"><b class="num">GT-0426</b><span>BRRI dhan28 · 09:12 <i data-i="cloudoff"></i></span></div>
+        <div class="e"><span class="chip ok"><i data-i="check"></i>Within limit</span><small class="num">bounds 1.9–5.6%</small></div></div>
+      <div class="row" data-go="06_refer.html" data-hs="Sample GT-0425, refer to lab"><span class="ic" style="background:var(--navy-50);color:var(--navy)"><i data-i="flask"></i></span>
+        <div class="m"><b class="num">GT-0425</b><span>BRRI dhan29 · 08:47 <i data-i="cloudoff"></i></span></div>
+        <div class="e"><span class="chip refer"><i data-i="flask"></i>Refer to lab</span><small class="num">bounds 5.1–21.4%</small></div></div>
+      <div class="row" data-hs="Sample GT-0424, flag" data-toast="open GT-0424: flag, bounds 15.2–28.7%."><span class="ic" style="background:var(--flag-50);color:var(--flag)"><i data-i="flag"></i></span>
+        <div class="m"><b class="num">GT-0424</b><span>BRRI dhan34 · Yesterday</span></div>
+        <div class="e"><span class="chip flag"><i data-i="flag"></i>Flag</span><small class="num">bounds 15.2–28.7%</small></div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="on" data-hs="Samples tab, current" data-stay><span class="pill"><i data-i="home"></i></span>Samples</div>
+    <div data-go="07_evidence.html" data-hs="Evidence tab"><span class="pill"><i data-i="link"></i></span>Evidence</div>
+    <div data-go="08_model.html" data-hs="Model tab"><span class="pill"><i data-i="cpu"></i></span>Model</div>
+  </div>
+</div>
+<script src="app.js"></script></body></html>

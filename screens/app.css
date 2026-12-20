@@ -1,0 +1,82 @@
+/* GrainTrust prototype — shared design system (palette shared with the proposal PDF) */
+:root{
+  --g:#176B3A; --g-700:#125830; --g-50:#EAF3ED; --g-100:#D6E8DC;
+  --gold:#D9A21B; --gold-700:#8F6705; --gold-50:#FBF3DF;
+  --navy:#2B3A8C; --navy-50:#ECEEF8;
+  --flag:#B3352C; --flag-50:#FBEEEC; --flag-100:#F3D6D2;
+  --ink:#1E2328; --mut:#5F6B74; --mut-2:#8A959C; --rule:#C9D3CC; --rule-2:#E4EAE6;
+  --bg:#F4F7F4; --card:#FFFFFF;
+  --c-claimed:#3C8D5A; --c-other:#3F6FB5; --c-foreign:#2A2A2A; --c-unf:#D2443B;
+  --tray-filter:none; /* tone tweak for the tray render, if ever needed */
+  --sh-1:0 1px 2px rgba(23,45,32,.05), 0 6px 20px -8px rgba(23,45,32,.10);
+  --sh-2:0 2px 4px rgba(23,45,32,.06), 0 18px 40px -16px rgba(23,45,32,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);font-size:14px;line-height:1.35;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 1;letter-spacing:-.005em;user-select:none;-webkit-user-select:none}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;background:radial-gradient(130% 60% at 50% -8%,#FBFDFB 0%,var(--bg) 62%)}
+.screen.dark{background:#0B0D0C;color:#fff}
+.bn{font-family:"Kohinoor Bangla","Bangla Sangam MN",system-ui,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+[data-go]{cursor:pointer}
+
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* Android status bar + gesture bar */
+.sb{position:absolute;top:0;left:0;right:0;height:40px;padding:0 22px 0 26px;display:flex;align-items:center;justify-content:space-between;
+  font-size:14px;font-weight:600;letter-spacing:.01em;z-index:50}
+.sb .r{display:flex;align-items:center;gap:6px}
+.sb svg{display:block}
+.gb{position:absolute;bottom:8px;left:50%;width:112px;height:4px;margin-left:-56px;border-radius:2px;background:var(--ink);opacity:.82;z-index:60}
+.dark .gb{background:#fff;opacity:.9}
+
+/* top app bar */
+.bar{position:absolute;top:40px;left:0;right:0;height:56px;display:flex;align-items:center;padding:0 8px;gap:4px;z-index:20}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--ink);flex:none}
+.ib svg.i{width:22px;height:22px}
+.bar .t{flex:1;min-width:0;padding-left:4px}
+.bar .t b{display:block;font-size:18px;font-weight:650;letter-spacing:-.015em;line-height:22px}
+.bar .t span{display:block;font-size:12.5px;color:var(--mut);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.ov{font-size:11px;font-weight:650;letter-spacing:.085em;text-transform:uppercase;color:var(--mut)}
+.mut{color:var(--mut)}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh-1);border:1px solid rgba(201,211,204,.55)}
+
+.btn{height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:620;letter-spacing:-.01em}
+.btn.p{background:var(--g);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 22px -10px rgba(23,107,58,.65)}
+.btn.s{background:#fff;color:var(--g);border:1.5px solid var(--g-100)}
+.btn.t{background:var(--g-50);color:var(--g)}
+
+/* decision chips: word + colour + icon (colour-blind safe) */
+.chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:13px;font-size:12.5px;font-weight:650;white-space:nowrap}
+.chip svg.i{width:14px;height:14px;stroke-width:2.2}
+.chip.ok{background:var(--g-50);color:var(--g)}
+.chip.refer{background:var(--navy-50);color:var(--navy)}
+.chip.flag{background:var(--flag-50);color:var(--flag)}
+.chip.gold{background:var(--gold-50);color:var(--gold-700)}
+.chip.neu{background:#EEF1EF;color:var(--mut)}
+
+.dot{width:10px;height:10px;border-radius:5px;flex:none;display:inline-block}
+.dot.c{background:var(--c-claimed)} .dot.o{background:var(--c-other)} .dot.u{background:var(--c-unf)}
+.dot.f{background:var(--c-foreign);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #9aa3a0}
+
+.tray{position:relative;overflow:hidden;background:#0c0c0c}
+.tray img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--tray-filter);display:block}
+.tray svg.ovl{position:absolute;inset:0;width:100%;height:100%}
+
+.note{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);line-height:16px}
+.note svg.i{width:16px;height:16px;color:var(--gold-700)}
+.note b{color:var(--ink);font-weight:620}
+
+/* v2 additions */
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:"zero" 1;letter-spacing:-.02em}
+.chip.sm{height:22px;font-size:11.5px;padding:0 8px 0 6px;border-radius:11px}
+.chip.sm svg.i{width:12px;height:12px}
+.hair{height:1px;background:var(--rule-2)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:86px;background:rgba(255,255,255,.94);border-top:1px solid var(--rule-2);display:flex;justify-content:space-around;padding:8px 28px 0;z-index:30}
+.nav div{width:84px;text-align:center;font-size:11.5px;font-weight:600;color:var(--mut)}
+.nav div .pill{display:grid;place-items:center;width:60px;height:30px;border-radius:15px;margin:0 auto 4px}
+.nav .on{color:var(--g-700)} .nav .on .pill{background:var(--g-100)}
+.nav svg.i{width:21px;height:21px}

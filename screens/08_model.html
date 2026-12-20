@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>GrainTrust — Model and device</title><link rel="stylesheet" href="app.css">
+<style>
+.body{position:absolute;top:98px;left:16px;right:16px}
+.mc{padding:14px 16px 12px;border-radius:22px;box-shadow:var(--sh-2)}
+.mc .a{display:flex;align-items:center;gap:12px}
+.mc .lg{width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,#1F7F47,#125830);color:#fff;display:grid;place-items:center;flex:none}
+.mc .lg svg.i{width:24px;height:24px}
+.mc h2{font-size:17px;font-weight:690;letter-spacing:-.018em;line-height:22px;white-space:nowrap}
+.mc p{font-size:12.5px;color:var(--mut);line-height:16px}
+.mc .g{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px;border-top:1px solid var(--rule-2);padding-top:10px}
+.mc .g div+div{border-left:1px solid var(--rule-2);padding-left:12px}
+.mc .g b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:23px}
+.mc .g span{display:block;font-size:11.5px;color:var(--mut);line-height:14px;margin-top:1px}
+.pair{display:flex;align-items:center;gap:8px;margin-top:10px;height:34px;border-radius:12px;background:#F1F4F2;padding:0 11px;font-size:12px;color:var(--mut);white-space:nowrap}
+.pair svg.i{width:15px;height:15px}.pair b{color:var(--ink);font-weight:630}
+.lh{margin:13px 6px 6px;display:flex;justify-content:space-between;align-items:baseline}
+.lh span:last-child{font-size:11.5px;color:var(--mut-2)}
+.ph{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.p{border-radius:18px;padding:11px 10px 10px 12px;background:#fff;border:1px solid var(--rule-2);position:relative}
+.p svg.i{width:18px;height:18px;color:var(--mut)}
+.p b{display:block;font-size:15px;font-weight:690;margin-top:6px;letter-spacing:-.01em}
+.p span{display:block;font-size:11.5px;color:var(--mut);line-height:14px;margin-top:1px}
+.p em{position:absolute;right:8px;top:10px;font-style:normal;font-size:9.5px;font-weight:680;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:7px}
+.p.me{border:1.5px solid var(--g);background:var(--g-50);padding:10.5px 9.5px 9.5px 11.5px}.p.me svg.i{color:var(--g)}.p.me em{background:var(--g);color:#fff}
+.p.ho{border:1.5px dashed var(--gold);background:var(--gold-50);padding:10.5px 9.5px 9.5px 11.5px}.p.ho svg.i{color:var(--gold-700)}.p.ho em{background:#F1DFA9;color:#6E5005}
+.ck{padding:2px 16px;border-radius:22px}
+.cl{display:flex;align-items:center;gap:10px;height:43px;font-size:13.5px}
+.cl+.cl{border-top:1px solid var(--rule-2)}
+.cl .h{width:26px;font-size:11.5px;font-weight:700;color:var(--g);letter-spacing:.02em}
+.cl .n{flex:1;font-weight:580;white-space:nowrap}
+.cl .n span{display:block;font-size:11.5px;font-weight:450;color:var(--mut);line-height:14px}
+.st .cl{height:36px;font-size:13px}.st .cl b{font-size:12.5px;font-weight:620;color:var(--mut)}
+.cl{height:41px !important}.st .cl{height:35px !important}
+.hy .cl{height:24px !important;font-size:12.5px}.hy .cl .n span{display:inline;margin-left:7px;font-size:11.5px}.hy .cl .h{width:28px}
+.fz{position:absolute;left:16px;right:16px;bottom:30px;display:flex;align-items:center;gap:10px;height:44px;border-radius:14px;background:var(--gold-50);border:1px solid #EFDFAE;padding:0 13px;font-size:12px;color:#6E5005;white-space:nowrap}
+.fz svg.i{width:16px;height:16px;color:var(--gold-700)}.fz b{font-weight:660}.fz .mono{margin-left:auto;font-size:11px;color:var(--gold-700)}
+</style></head><body>
+<div class="screen">
+  <div class="sb" data-t="10:42" data-off></div>
+  <div class="bar"><span class="ib" data-go="01_home.html" data-back="01_home" data-hs="Back"><i data-i="back"></i></span>
+    <div class="t"><b>Model and device</b><span>What is running, and what it must pass</span></div></div>
+  <div class="body num">
+    <div class="card mc">
+      <div class="a"><span class="lg"><i data-i="cpu"></i></span><div><h2>MobileNetV4-Conv · INT8</h2><p>On-device model · runs offline</p></div></div>
+      <div class="g"><div><b>4</b><span>trained<br>varieties</span></div><div><b>39</b><span>documented<br>paddy lots</span></div><div><b>7%</b><span>decision<br>trigger</span></div></div>
+      <div class="pair"><i data-i="layers"></i><span>Distilled from the reference, <b>ConvNeXt V2-Tiny</b></span></div>
+    </div>
+    <div class="lh"><span class="ov">Phones in the study</span><span>one is held out</span></div>
+    <div class="ph">
+      <div class="p me" data-hs="Phone P1" data-info="P1 is the reference phone. It photographs every tray."><i data-i="phone"></i><em>In use</em><b>P1</b><span>Reference<br>every tray</span></div>
+      <div class="p" data-hs="Phone P2" data-info="P2 is the second phone. It also photographs every tray."><i data-i="phone"></i><b>P2</b><span>Second phone<br>every tray</span></div>
+      <div class="p ho" data-hs="Phone P3, held out" data-info="P3 is held out: it is never used in training, tuning or calibration."><i data-i="phone"></i><em>Held out</em><b>P3</b><span>Different make<br>never in training</span></div>
+    </div>
+    <div class="lh"><span class="ov">Pre-registered checks</span><span>run once, on sealed lots</span></div>
+    <div class="card ck hy" data-hs="Pre-registered checks" data-info="Each check is run once, on sealed lots, after the models are frozen. H3 is the decisive test.">
+      <div class="cl"><span class="h">H1</span><span class="n">Unseen lots<span>mean recall ≥ 85%</span></span></div>
+      <div class="cl"><span class="h">H2</span><span class="n">Look-alikes<span>AUROC ≥ 0.75, ≥ 20% rejected, 4 of 5</span></span></div>
+      <div class="cl"><span class="h">H3</span><span class="n">Decisive<span>H3a error · H3b 29 of 33 · H3c safe</span></span></div>
+      <div class="cl"><span class="h">H3u</span><span class="n">Usefulness<span>median width ≤ 12 points</span></span></div>
+      <div class="cl"><span class="h">H3d</span><span class="n">Unseen adulterant<span>22 of 24, ≥ 3 of 6 flagged</span></span></div>
+      <div class="cl"><span class="h">H4</span><span class="n">Heat maps<span>three sanity checks, lab laptop</span></span></div>
+      <div class="cl"><span class="h">H5</span><span class="n">Unseen phone P3<span>recall within 6 points of P1</span></span></div>
+      <div class="cl"><span class="h">H6</span><span class="n">On-device model<span>57 dhan50 portions, own rates</span></span></div>
+    </div>
+    <div class="lh"><span class="ov">Frozen settings</span><span>cannot change after the freeze</span></div>
+    <div class="card ck st">
+      <div class="cl"><span class="n">Rejection level, per model</span><b>95% of known accepted</b></div>
+      <div class="cl"><span class="n">Unfamiliar-rice notice</span><b>limit per claimed variety</b></div>
+    </div>
+  </div>
+  <div class="fz" data-go="07_evidence.html" data-hs="Frozen model record: open the evidence log"><i data-i="lock"></i><span><b>v1.0 frozen</b> · logged as record #1202</span><span class="mono">88b36f67…</span></div>
+</div>
+<script src="app.js"></script></body></html>
